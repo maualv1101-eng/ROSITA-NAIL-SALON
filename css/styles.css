@@ -1,28 +1,25 @@
 /* =========================================================
-   ROSITA NAIL SALON — ESTILO EDITORIAL POP + CARTOON RETRO
-   Inspirado en popeyemagazine.jp + tipografía Matcha World
+   ROSITA NAIL SALON v2 — ESTÉTICA EDITORIAL POPEYE MAGAZINE
    ========================================================= */
 
 @font-face {
   font-family: 'Matcha World';
   src: url('../assets/MatchaWorld.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
   font-display: swap;
 }
 
 :root {
-  --bg-page: #fffafa;
-  --bg-soft-pink: #f8eeee;
-  --pink-polish: #d65a7e;
-  --pink-deep: #b53d60;
-  --cream-hat: #f5e6d3;
-  --ink: #161616;
-  --muted: #665d60;
-  --border-ink: 2px solid #161616;
-  --shadow-pop: 4px 4px 0px #161616;
-  --font-display: 'Matcha World', 'Fredoka', cursive, sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --bg-editorial: #fff8f9;
+  --pink-header: #fcebf0;
+  --pink-primary: #d8587e;
+  --pink-hover: #bd3f65;
+  --cream-badge: #f6e7d4;
+  --ink: #1a1517;
+  --text-soft: #6c5e63;
+  --border-thin: 1.5px solid #1a1517;
+  --shadow-editorial: 3px 3px 0px #1a1517;
+  --font-bubble: 'Matcha World', 'Rubik Bubbles', 'Fredoka', cursive, sans-serif;
+  --font-ui: 'M PLUS Rounded 1c', 'Fredoka', sans-serif;
 }
 
 * {
@@ -36,26 +33,20 @@ html {
 }
 
 body {
-  background-color: var(--bg-page);
+  background-color: var(--bg-editorial);
   color: var(--ink);
-  font-family: var(--font-body);
-  line-height: 1.5;
+  font-family: var(--font-ui);
+  line-height: 1.4;
   overflow-x: hidden;
-  /* Cursor personalizado con brocha de esmalte (imagen 6) */
-  cursor: url('../assets/cursor-brush.png') 4 28, auto;
-}
-
-a, button, input[type="submit"], .privacy-trigger {
-  cursor: url('../assets/cursor-brush.png') 4 28, pointer;
 }
 
 .container {
-  width: min(760px, 92%);
+  width: min(560px, 92%);
   margin: 0 auto;
 }
 
 /* =========================================================
-   1. PANTALLA DE CARGA (MÁXIMO 3 SEGUNDOS)
+   1. PANTALLA DE CARGA (<= 3 SEGUNDOS)
    ========================================================= */
 .splash-screen {
   position: fixed;
@@ -65,7 +56,7 @@ a, button, input[type="submit"], .privacy-trigger {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.65s ease, visibility 0.65s ease;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 
 .splash-screen.fade-out {
@@ -75,56 +66,48 @@ a, button, input[type="submit"], .privacy-trigger {
 }
 
 .splash-logo-wrap {
-  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
 .splash-logo {
-  width: min(270px, 68vw);
+  width: min(230px, 60vw);
   height: auto;
   display: block;
-  /* Sombra retro fiel a tu boceto de pantalla de carga */
-  filter: drop-shadow(12px 10px 0px rgba(0, 0, 0, 0.18));
-  animation: popInLogo 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  filter: drop-shadow(10px 8px 0px rgba(26, 21, 23, 0.14));
+  animation: popInLogo 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 @keyframes popInLogo {
-  0% {
-    transform: scale(0.82);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
+  0% { transform: scale(0.84); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 /* =========================================================
-   2. PANTALLA PRINCIPAL Y TRANSICIÓN DE FUNDIDO
+   2. APP PRINCIPAL + HEADER ESTILO POPEYE
    ========================================================= */
 .main-app {
   opacity: 0;
-  transition: opacity 0.75s ease;
+  transition: opacity 0.7s ease;
 }
 
 .main-app.revealed {
   opacity: 1;
 }
 
-/* HEADER */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(248, 238, 238, 0.94);
+  background: rgba(252, 235, 240, 0.92);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid rgba(22, 22, 22, 0.12);
+  border-bottom: 1.5px solid rgba(26, 21, 23, 0.14);
 }
 
 .header-inner {
-  width: min(860px, 94%);
+  width: min(640px, 94%);
   margin: 0 auto;
-  height: 68px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,18 +117,18 @@ a, button, input[type="submit"], .privacy-trigger {
 .header-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   text-decoration: none;
   color: var(--ink);
 }
 
 .header-logo {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
   opacity: 0;
   transform: scale(0.85);
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 .header-logo.visible {
@@ -154,77 +137,90 @@ a, button, input[type="submit"], .privacy-trigger {
 }
 
 .brand-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3.8vw, 1.75rem);
-  letter-spacing: 0.03em;
+  font-family: var(--font-bubble);
+  font-size: clamp(1.1rem, 4.2vw, 1.55rem);
+  letter-spacing: 0.04em;
   color: var(--ink);
+  font-weight: 400;
 }
 
 .admin-dot {
   position: absolute;
   right: 4px;
-  color: rgba(22, 22, 22, 0.18);
+  color: rgba(26, 21, 23, 0.16);
   text-decoration: none;
-  font-size: 1.4rem;
+  font-size: 1.3rem;
   padding: 0.25rem 0.5rem;
 }
 
-.admin-dot:hover {
-  color: var(--pink-polish);
-}
-
 /* =========================================================
-   3. VIDEOS EN BUCLE CON DEGRADADO Y FUNDIDO (VINICIO / VFINAL)
+   3. INTEGRACIÓN PERFECTA DE VIDEOS (CERO BARRAS NEGRAS)
    ========================================================= */
 .video-hero-section,
 .video-footer-section {
   width: 100%;
-  background: #ffffff;
+  background: var(--bg-editorial);
+  display: flex;
+  justify-content: center;
 }
 
-.video-frame {
+.video-stage {
   position: relative;
-  width: min(640px, 100%);
+  /* Contenedor ajustado a la proporción real del video para evitar letterboxing */
+  width: min(440px, 100%);
   margin: 0 auto;
+  background: var(--bg-editorial);
   overflow: hidden;
-  background: #ffffff;
 }
 
-.video-frame video {
+.video-stage video {
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
+  /* Funde el blanco del video directamente con el fondo editorial */
+  mix-blend-mode: multiply;
+  /* Recorta 2px de borde por si el MP4 trae línea negra de exportación */
+  clip-path: inset(2px 2px 2px 2px);
 }
 
-/* Degradado inferior que funde VINICIO hacia abajo */
+/* Degradado inferior suave que funde VINICIO hacia el botón */
 .fade-bottom {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 95px;
-  background: linear-gradient(to bottom, rgba(255, 250, 250, 0) 0%, var(--bg-page) 100%);
+  height: 75px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 248, 249, 0) 0%,
+    rgba(255, 248, 249, 0.85) 65%,
+    var(--bg-editorial) 100%
+  );
   pointer-events: none;
 }
 
-/* Degradado superior que funde el contenido con VFINAL */
+/* Degradado superior suave que une el catálogo con VFINAL */
 .fade-top {
   position: absolute;
   left: 0;
   right: 0;
   top: 0;
-  height: 95px;
-  background: linear-gradient(to top, rgba(255, 255, 255, 0) 0%, var(--bg-page) 100%);
+  height: 75px;
+  background: linear-gradient(
+    to top,
+    rgba(255, 248, 249, 0) 0%,
+    rgba(255, 248, 249, 0.85) 65%,
+    var(--bg-editorial) 100%
+  );
   pointer-events: none;
   z-index: 2;
 }
 
 /* =========================================================
-   4. BOTÓN PRINCIPAL DE CONTACTO (WHATSAPP) + EXTRAS
+   4. BOTÓN PRINCIPAL WHATSAPP (COMPACTO Y ESTILIZADO)
    ========================================================= */
 .cta-section {
-  padding: 1rem 0 2.5rem;
+  padding: 0.4rem 0 1.75rem;
   text-align: center;
 }
 
@@ -232,95 +228,97 @@ a, button, input[type="submit"], .privacy-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  width: min(440px, 100%);
-  padding: 1rem 1.75rem;
-  background: var(--pink-polish);
+  gap: 0.55rem;
+  padding: 0.78rem 1.5rem;
+  background: var(--pink-primary);
   color: #ffffff;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  letter-spacing: 0.03em;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
   text-decoration: none;
-  border: var(--border-ink);
+  border: var(--border-thin);
   border-radius: 999px;
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--shadow-editorial);
   transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
 }
 
 .btn-whatsapp-hero:hover {
-  background: var(--pink-deep);
+  background: var(--pink-hover);
   transform: translate(-1px, -1px);
-  box-shadow: 6px 6px 0px var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
 }
 
 .btn-whatsapp-hero:active {
-  transform: translate(3px, 3px);
+  transform: translate(2px, 2px);
   box-shadow: 1px 1px 0px var(--ink);
 }
 
 .wa-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   background: #67f58c;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .extra-buttons-wrap {
-  margin-top: 0.9rem;
+  margin-top: 0.75rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
 
 .btn-extra-link {
   display: inline-block;
-  padding: 0.55rem 1.2rem;
-  background: var(--cream-hat);
+  padding: 0.42rem 1rem;
+  background: var(--cream-badge);
   color: var(--ink);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   text-decoration: none;
-  border: var(--border-ink);
+  border: var(--border-thin);
   border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 /* =========================================================
-   5. GALERÍA DE FOTOS CON DESCRIPCIÓN (2 COLUMNAS COMO BOCETO)
+   5. TARJETAS COMPACTAS ESTILO REVISTA POPEYE
    ========================================================= */
 .gallery-section {
-  padding: 1rem 0 3rem;
+  padding: 0.5rem 0 2.2rem;
 }
 
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.35rem;
+  gap: 0.9rem;
 }
 
 .photo-card {
   background: #ffffff;
-  border: var(--border-ink);
-  border-radius: 18px;
+  border: var(--border-thin);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--shadow-pop);
+  box-shadow: var(--shadow-editorial);
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease;
 }
 
 .photo-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .photo-thumb {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  background: #ece7e7;
+  /* Proporción 4:5 editorial, mucho más estilizada y compacta que 1:1 gigante */
+  aspect-ratio: 4 / 4.2;
+  background: #f5eff0;
   overflow: hidden;
-  border-bottom: var(--border-ink);
+  border-bottom: var(--border-thin);
 }
 
 .photo-thumb img {
@@ -331,68 +329,71 @@ a, button, input[type="submit"], .privacy-trigger {
 }
 
 .photo-info {
-  padding: 0.95rem 1rem 1.1rem;
+  padding: 0.68rem 0.78rem 0.78rem;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
 }
 
 .photo-title {
-  font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 0.92rem;
   color: var(--ink);
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 .photo-subtitle {
-  font-size: 0.88rem;
-  color: var(--muted);
+  font-size: 0.76rem;
+  color: var(--text-soft);
+  line-height: 1.32;
 }
 
 .photo-price {
-  margin-top: 0.4rem;
+  margin-top: 0.35rem;
   align-self: flex-start;
-  background: var(--cream-hat);
+  background: var(--cream-badge);
   border: 1.5px solid var(--ink);
   border-radius: 999px;
-  padding: 0.15rem 0.7rem;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--pink-deep);
+  padding: 0.1rem 0.58rem;
+  font-weight: 800;
+  font-size: 0.74rem;
+  color: var(--pink-hover);
 }
 
 /* =========================================================
-   6. FOOTER & POLÍTICAS DE PRIVACIDAD
+   6. FOOTER Y MODAL PRIVACIDAD
    ========================================================= */
 .site-footer {
-  background: var(--bg-soft-pink);
-  border-top: 1.5px solid rgba(22, 22, 22, 0.12);
-  padding: 1.5rem 0 2rem;
+  background: var(--pink-header);
+  border-top: 1.5px solid rgba(26, 21, 23, 0.14);
+  padding: 1.15rem 0 1.5rem;
   text-align: center;
 }
 
 .privacy-trigger {
   background: none;
   border: none;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
   color: var(--ink);
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 .copyright {
-  margin-top: 0.45rem;
-  font-size: 0.78rem;
-  color: var(--muted);
+  margin-top: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--text-soft);
 }
 
-/* MODAL PRIVACIDAD */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(22, 22, 22, 0.55);
+  background: rgba(26, 21, 23, 0.55);
   z-index: 500;
   display: flex;
   align-items: center;
@@ -400,209 +401,78 @@ a, button, input[type="submit"], .privacy-trigger {
   padding: 1rem;
 }
 
-.modal-backdrop.hidden {
-  display: none;
+.modal-backdrop.hidden,
+.hidden {
+  display: none !important;
 }
 
 .modal-card {
   background: #ffffff;
-  border: var(--border-ink);
-  border-radius: 20px;
-  box-shadow: 6px 6px 0 var(--ink);
-  max-width: 480px;
+  border: var(--border-thin);
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+  max-width: 440px;
   width: 100%;
-  padding: 1.5rem;
+  padding: 1.25rem;
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.85rem;
-}
-
-.modal-header h2 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-}
-
-.modal-close {
-  background: var(--cream-hat);
-  border: 1.5px solid var(--ink);
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  font-weight: 700;
-}
-
-.modal-body p {
-  font-size: 0.92rem;
-  color: var(--muted);
   margin-bottom: 0.75rem;
 }
 
+.modal-header h2 {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.modal-close {
+  background: var(--cream-badge);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-body p {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  margin-bottom: 0.65rem;
+}
+
 /* =========================================================
-   7. ESTILOS DEL PANEL ADMIN (admin.html)
+   7. ESTILOS ADMIN (admin.html)
    ========================================================= */
-.hidden {
-  display: none !important;
-}
+.admin-body { background: #faf5f6; }
+.admin-main { padding: 1.5rem 0 3rem; }
+.login-card { max-width: 400px; margin: 1.5rem auto; }
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+.admin-card { background: #ffffff; border: var(--border-thin); border-radius: 16px; padding: 1.25rem; box-shadow: var(--shadow-editorial); }
+.admin-card h1, .admin-card h2, .admin-card h3 { font-weight: 800; margin-bottom: 0.45rem; }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.admin-form .field { margin-top: 0.75rem; }
+.admin-form label { display: block; font-weight: 700; font-size: 0.8rem; margin-bottom: 0.25rem; }
+.admin-form input, .admin-form textarea { width: 100%; padding: 0.55rem 0.75rem; border: var(--border-thin); border-radius: 10px; font-family: inherit; font-size: 0.85rem; }
+.btn-admin-primary { margin-top: 1rem; width: 100%; padding: 0.7rem 1rem; background: var(--pink-primary); color: #fff; font-weight: 800; border: var(--border-thin); border-radius: 999px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+.btn-admin-outline, .btn-back-site { padding: 0.4rem 0.85rem; background: var(--cream-badge); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.78rem; border: var(--border-thin); border-radius: 999px; cursor: pointer; }
+.btn-back-site { position: absolute; right: 0; }
+.divider { margin: 1rem 0; border: none; border-top: 1.5px dashed rgba(26, 21, 23, 0.2); }
+.mt-2 { margin-top: 1.25rem; }
+.status-msg { margin-top: 0.55rem; font-size: 0.8rem; font-weight: 700; }
+.status-msg.error { color: #c92a2a; }
+.status-msg.ok { color: #2b8a3e; }
+.admin-items-list { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+.admin-item-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem; border: 1.5px solid var(--ink); border-radius: 12px; background: #fff8f9; }
+.admin-item-row img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--ink); }
+.admin-item-meta { flex: 1; font-size: 0.85rem; }
+.btn-delete-item { background: #ffe3e3; color: #c92a2a; border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.35rem 0.65rem; font-weight: 700; font-size: 0.75rem; cursor: pointer; }
 
-.admin-body {
-  background: #faf5f5;
-}
-
-.admin-main {
-  padding: 2rem 0 4rem;
-}
-
-.login-card {
-  max-width: 420px;
-  margin: 2rem auto;
-}
-
-.admin-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-}
-
-.admin-card {
-  background: #ffffff;
-  border: var(--border-ink);
-  border-radius: 20px;
-  padding: 1.5rem;
-  box-shadow: var(--shadow-pop);
-}
-
-.admin-card h1, .admin-card h2, .admin-card h3 {
-  font-family: var(--font-display);
-  margin-bottom: 0.5rem;
-}
-
-.admin-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.25rem;
-}
-
-.admin-form .field {
-  margin-top: 0.9rem;
-}
-
-.admin-form label {
-  display: block;
-  font-weight: 700;
-  font-size: 0.85rem;
-  margin-bottom: 0.3rem;
-}
-
-.admin-form input,
-.admin-form textarea {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  border: var(--border-ink);
-  border-radius: 12px;
-  font-family: inherit;
-  font-size: 0.92rem;
-}
-
-.btn-admin-primary {
-  margin-top: 1.15rem;
-  width: 100%;
-  padding: 0.8rem 1.2rem;
-  background: var(--pink-polish);
-  color: #ffffff;
-  font-family: var(--font-display);
-  border: var(--border-ink);
-  border-radius: 999px;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-
-.btn-admin-outline, .btn-back-site {
-  padding: 0.45rem 1rem;
-  background: var(--cream-hat);
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 0.85rem;
-  border: var(--border-ink);
-  border-radius: 999px;
-}
-
-.btn-back-site {
-  position: absolute;
-  right: 0;
-}
-
-.divider {
-  margin: 1.2rem 0;
-  border: none;
-  border-top: 1.5px dashed rgba(22, 22, 22, 0.2);
-}
-
-.mt-2 {
-  margin-top: 1.5rem;
-}
-
-.status-msg {
-  margin-top: 0.65rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.status-msg.error {
-  color: #c92a2a;
-}
-
-.status-msg.ok {
-  color: #2b8a3e;
-}
-
-.admin-items-list {
-  display: grid;
-  gap: 0.85rem;
-  margin-top: 1rem;
-}
-
-.admin-item-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem;
-  border: 1.5px solid var(--ink);
-  border-radius: 14px;
-  background: #fffafa;
-}
-
-.admin-item-row img {
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1.5px solid var(--ink);
-}
-
-.admin-item-meta {
-  flex: 1;
-}
-
-.btn-delete-item {
-  background: #ffe3e3;
-  color: #c92a2a;
-  border: 1.5px solid var(--ink);
-  border-radius: 10px;
-  padding: 0.4rem 0.75rem;
-  font-weight: 700;
-}
-
-@media (max-width: 520px) {
-  .catalog-grid {
-    gap: 0.9rem;
-  }
-  .photo-info {
-    padding: 0.75rem;
-  }
+@media (min-width: 768px) {
+  .container { width: min(680px, 90%); }
+  .catalog-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 }
