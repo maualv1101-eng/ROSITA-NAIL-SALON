@@ -2,117 +2,202 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin | Rosita Nail Salon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel Admin | Rosita Nail Salon</title>
+  <link rel="icon" type="image/png" href="assets/LOGO_PNG.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DynaPuff:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .preview-box {
+      margin-top: 0.6rem;
+      width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      border: 1.5px dashed #191315;
+      overflow: hidden;
+      display: none;
+      background: #fff8f9;
+      text-align: center;
+    }
+    .preview-box img {
+      max-height: 220px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: inline-block;
+    }
+    .hint-text {
+      font-size: 0.72rem;
+      color: #66585d;
+      margin-top: 0.2rem;
+    }
+    .btn-row-admin {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.5rem 0.65rem;
+      border: 1.5px solid #191315;
+      border-radius: 12px;
+      background: #fff8f9;
+      font-size: 0.8rem;
+    }
+    .btn-row-info {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-row-info small {
+      display: block;
+      color: #66585d;
+      font-size: 0.7rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
 </head>
 <body class="admin-body">
 
   <header class="site-header">
     <div class="header-inner">
       <a href="index.html" class="header-brand">
-        <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="header-logo visible" />
-        <span class="brand-title">ROSITA ADMIN</span>
+        <img src="assets/LOGO_PNG.png" alt="Logo" class="header-logo visible" />
+        <span class="brand-title">ADMIN ROSITA</span>
       </a>
       <a href="index.html" class="btn-back-site">← Ver Sitio</a>
     </div>
   </header>
 
-  <main class="container admin-main">
+  <main class="admin-main">
+    <div class="container">
 
-    <!-- VISTA 1: LOGIN DE SEGURIDAD -->
-    <section id="login-view" class="admin-card login-card">
-      <h1>Acceso Restringido</h1>
-      <p>Inicia sesión para gestionar fotos, descripciones, precios y botones en Google Drive.</p>
-      <form id="admin-login-form" class="admin-form">
-        <div class="field">
-          <label for="admin-user">Usuario</label>
-          <input type="text" id="admin-user" autocomplete="username" required />
-        </div>
-        <div class="field">
-          <label for="admin-pass">Contraseña</label>
-          <input type="password" id="admin-pass" autocomplete="current-password" required />
-        </div>
-        <button type="submit" class="btn-admin-primary">Entrar al Panel</button>
-        <p id="login-error" class="status-msg error"></p>
-      </form>
-    </section>
+      <!-- 1. PANTALLA DE ACCESO -->
+      <section id="login-section" class="admin-card login-card">
+        <h1>Acceso Administrativo</h1>
+        <p class="hint-text">Ingresa la contraseña para gestionar tarjetas, fotos y botones.</p>
+        <form id="login-form" class="admin-form">
+          <div class="field">
+            <label for="admin-pass-input">Contraseña</label>
+            <input type="password" id="admin-pass-input" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn-admin-primary" id="login-btn">ENTRAR AL PANEL</button>
+          <p id="login-status" class="status-msg"></p>
+        </form>
+      </section>
 
-    <!-- VISTA 2: PANEL DE GESTIÓN (OCULTO HASTA AUTENTICAR TOKEN EN BACKEND) -->
-    <section id="dashboard-view" class="hidden">
-
-      <div class="admin-topbar">
-        <h2>Panel de Contenido</h2>
-        <button type="button" id="logout-btn" class="btn-admin-outline">Cerrar Sesión</button>
-      </div>
-
-      <div class="admin-grid">
-        <!-- BLOQUE A: SUBIR FOTO + TÍTULO + SUBTÍTULO + PRECIO OPCIONAL -->
-        <div class="admin-card">
-          <h3>Subir Diseño a Google Drive</h3>
-          <form id="upload-item-form" class="admin-form">
-            <div class="field">
-              <label for="item-image">Imagen (JPG / PNG / WEBP)</label>
-              <input type="file" id="item-image" accept="image/*" required />
-            </div>
-            <div class="field">
-              <label for="item-title">Título</label>
-              <input type="text" id="item-title" placeholder="Ej. Set Aura Rosa 3D" required />
-            </div>
-            <div class="field">
-              <label for="item-subtitle">Subtítulo / Descripción</label>
-              <textarea id="item-subtitle" rows="2" placeholder="Ej. Soft gel con relieve cromado y brillo espejo"></textarea>
-            </div>
-            <div class="field">
-              <label for="item-price">Precio (Opcional — si lo dejas vacío no se muestra)</label>
-              <input type="text" id="item-price" placeholder="Ej. $25.00" />
-            </div>
-            <button type="submit" id="btn-upload-submit" class="btn-admin-primary">Guardar en Drive y Publicar</button>
-            <p id="upload-status" class="status-msg"></p>
-          </form>
+      <!-- 2. PANEL DE GESTIÓN (OCULTO HASTA INICIAR SESIÓN) -->
+      <section id="dashboard-section" class="hidden">
+        <div class="admin-topbar">
+          <span style="font-weight:800;font-size:0.84rem;">Panel conectado a Drive</span>
+          <button type="button" id="logout-btn" class="btn-admin-outline">Cerrar sesión</button>
         </div>
 
-        <!-- BLOQUE B: CONFIGURAR BOTÓN PRINCIPAL Y BOTONES CON ENLACES -->
-        <div class="admin-card">
-          <h3>Botones y Enlaces</h3>
-          <form id="links-form" class="admin-form">
-            <div class="field">
-              <label for="wa-number">Número de WhatsApp Principal (con código país)</label>
-              <input type="text" id="wa-number" placeholder="50370000000" required />
+        <div class="admin-grid">
+
+          <!-- BLOQUE A: AGREGAR NUEVA TARJETA -->
+          <article class="admin-card">
+            <h2>1. Agregar Tarjeta al Catálogo</h2>
+            <p class="hint-text">Si dejas el título, descripción o precio vacíos, no aparecerán en la tarjeta.</p>
+            <form id="add-item-form" class="admin-form">
+              <div class="field">
+                <label for="item-photo">Foto del diseño *</label>
+                <input type="file" id="item-photo" accept="image/*" required />
+                <div id="photo-preview-box" class="preview-box">
+                  <img id="photo-preview-img" alt="Vista previa" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="item-title">Título (opcional)</label>
+                <input type="text" id="item-title" placeholder="Ej. Set Soft Gel Francés" />
+              </div>
+
+              <div class="field">
+                <label for="item-subtitle">Descripción (opcional)</label>
+                <textarea id="item-subtitle" rows="2" placeholder="Ej. Acabado brillante con decoración minimalista"></textarea>
+              </div>
+
+              <div class="field">
+                <label for="item-price">Precio (opcional)</label>
+                <input type="text" id="item-price" placeholder="Ej. $18.00 (si lo dejas vacío no sale)" />
+              </div>
+
+              <button type="submit" class="btn-admin-primary" id="add-item-btn">PUBLICAR TARJETA</button>
+              <p id="add-item-status" class="status-msg"></p>
+            </form>
+          </article>
+
+          <!-- BLOQUE B: TARJETAS PUBLICADAS (QUITAR TARJETAS) -->
+          <article class="admin-card">
+            <h2>2. Tarjetas Publicadas (<span id="items-count">0</span>)</h2>
+            <p class="hint-text">Pulsa "Quitar" para eliminar una tarjeta de la web y de Drive.</p>
+            <div id="admin-items-list" class="admin-items-list">
+              <!-- Renderizado dinámico -->
             </div>
-            <div class="field">
-              <label for="wa-text">Texto del Botón Principal</label>
-              <input type="text" id="wa-text" placeholder="AGENDAR CITA POR WHATSAPP" required />
-            </div>
+          </article>
+
+          <!-- BLOQUE C: BOTÓN WHATSAPP Y BOTONES EXTRA CON ENLACE -->
+          <article class="admin-card">
+            <h2>3. Botones y Enlaces</h2>
+
+            <form id="wa-form" class="admin-form">
+              <div class="field">
+                <label for="wa-phone">Número de WhatsApp (con código de país)</label>
+                <input type="text" id="wa-phone" placeholder="50370000000" required />
+              </div>
+              <div class="field">
+                <label for="wa-label">Texto del botón principal</label>
+                <input type="text" id="wa-label" placeholder="AGENDAR POR WHATSAPP" required />
+              </div>
+              <div class="field">
+                <label for="wa-msg">Mensaje automático al abrir WhatsApp</label>
+                <input type="text" id="wa-msg" placeholder="Hola Rosita Nail Salon, quisiera agendar una cita" />
+              </div>
+              <button type="submit" class="btn-admin-primary" id="save-wa-btn">GUARDAR WHATSAPP</button>
+              <p id="wa-status" class="status-msg"></p>
+            </form>
+
             <hr class="divider" />
-            <h4>Agregar Botón Extra con Enlace</h4>
-            <div class="field">
-              <label for="extra-btn-label">Texto del Botón (ej. Instagram / TikTok / Ubicación)</label>
-              <input type="text" id="extra-btn-label" placeholder="Ver Instagram @rositanails" />
+
+            <h3>Agregar Botón con Link</h3>
+            <form id="add-btn-form" class="admin-form">
+              <div class="field">
+                <label for="extra-btn-label">Texto del botón</label>
+                <input type="text" id="extra-btn-label" placeholder="Ej. Ver Instagram / Ubicación" required />
+              </div>
+              <div class="field">
+                <label for="extra-btn-url">Enlace (URL)</label>
+                <input type="url" id="extra-btn-url" placeholder="https://instagram.com/..." required />
+              </div>
+              <button type="submit" class="btn-admin-primary" id="add-extra-btn">AGREGAR BOTÓN</button>
+              <p id="extra-btn-status" class="status-msg"></p>
+            </form>
+
+            <div id="admin-buttons-list" class="admin-items-list mt-2">
+              <!-- Lista de botones extra -->
             </div>
-            <div class="field">
-              <label for="extra-btn-url">URL del Enlace</label>
-              <input type="url" id="extra-btn-url" placeholder="https://instagram.com/..." />
-            </div>
-            <button type="submit" class="btn-admin-primary">Guardar Enlaces</button>
-            <p id="links-status" class="status-msg"></p>
-          </form>
+          </article>
+
+          <!-- BLOQUE D: CAMBIAR CONTRASEÑA -->
+          <article class="admin-card">
+            <h2>4. Seguridad del Panel</h2>
+            <form id="pass-form" class="admin-form">
+              <div class="field">
+                <label for="new-pass-input">Nueva contraseña</label>
+                <input type="password" id="new-pass-input" placeholder="Mínimo 4 caracteres" required />
+              </div>
+              <button type="submit" class="btn-admin-primary" id="save-pass-btn">ACTUALIZAR CONTRASEÑA</button>
+              <p id="pass-status" class="status-msg"></p>
+            </form>
+          </article>
+
         </div>
-      </div>
+      </section>
 
-      <!-- BLOQUE C: EDITAR / ELIMINAR ELEMENTOS PUBLICADOS -->
-      <div class="admin-card mt-2">
-        <h3>Publicaciones Actuales</h3>
-        <div id="admin-items-list" class="admin-items-list">
-          <p>Cargando publicaciones...</p>
-        </div>
-      </div>
-
-    </section>
-
+    </div>
   </main>
 
   <script src="js/config.js"></script>
