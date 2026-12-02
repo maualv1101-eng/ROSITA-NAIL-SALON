@@ -33,10 +33,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 680);
   };
 
-  // 2.2s de visualización del logo centrado + 0.7s de viaje al header = ~2.9s total
   setTimeout(finishSplash, 2200);
 
-  // 2. SISTEMA DE PARTÍCULAS FLOTANTES (DESTELLOS Y PÉTALOS ROSAS)
+  // 2. SISTEMA DE PARTÍCULAS FLOTANTES
   initFloatingParticles();
 
   // 3. CARGAR CATÁLOGO Y BOTONES DESDE BACKEND (GOOGLE DRIVE)
@@ -46,28 +45,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const renderCatalog = (items) => {
     if (!catalogGrid) return;
+    if (!Array.isArray(items) || items.length === 0) {
+      catalogGrid.innerHTML = "";
+      return;
+    }
+
     catalogGrid.innerHTML = items
       .map((item) => {
-        // Si en el backend no se coloca precio, NO aparece directamente
+        const hasTitle = item.titulo && String(item.titulo).trim() !== "";
+        const hasSubtitle = item.subtitulo && String(item.subtitulo).trim() !== "";
         const hasPrice = item.precio && String(item.precio).trim() !== "";
+
+        const titleHtml = hasTitle
+          ? `<h3 class="photo-title">${escapeHtml(item.titulo)}</h3>`
+          : "";
+
+        const subtitleHtml = hasSubtitle
+          ? `<p class="photo-subtitle">${escapeHtml(item.subtitulo)}</p>`
+          : "";
+
+        // Si en el backend no se coloca precio, NO aparece directamente
         const priceHtml = hasPrice
           ? `<span class="photo-price">${escapeHtml(item.precio)}</span>`
           : "";
 
-        const subtitleHtml = item.subtitulo && String(item.subtitulo).trim() !== ""
-          ? `<p class="photo-subtitle">${escapeHtml(item.subtitulo)}</p>`
+        const infoBlockHtml = (hasTitle || hasSubtitle || hasPrice)
+          ? `<div class="photo-info">${titleHtml}${subtitleHtml}${priceHtml}</div>`
           : "";
 
         return `
           <article class="photo-card">
             <div class="photo-thumb">
-              <img src="${item.imagenUrl}" alt="${escapeHtml(item.titulo || 'Diseño de uñas')}" loading="lazy" />
+              <img src="${item.imagenUrl}" alt="${escapeHtml(item.titulo || 'Diseño Rosita Nail Salon')}" loading="lazy" />
             </div>
-            <div class="photo-info">
-              <h3 class="photo-title">${escapeHtml(item.titulo || '')}</h3>
-              ${subtitleHtml}
-              ${priceHtml}
-            </div>
+            ${infoBlockHtml}
           </article>
         `;
       })
@@ -78,11 +89,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!config) return;
     const phone = (config.whatsapp || ROSITA_CONFIG.DEFAULT_WHATSAPP).replace(/\D/g, "");
     const label = config.waLabel || ROSITA_CONFIG.DEFAULT_WA_LABEL;
-    const msg = encodeURIComponent(ROSITA_CONFIG.DEFAULT_WA_MSG);
+    const msg = encodeURIComponent(config.waMsg || ROSITA_CONFIG.DEFAULT_WA_MSG);
 
     if (waMainBtn) {
       waMainBtn.href = `https://wa.me/${phone}?text=${msg}`;
-      waMainBtn.querySelector("span:last-child").textContent = label;
+      const spanLabel = waMainBtn.querySelector("span:last-child");
+      if (spanLabel) spanLabel.textContent = label;
     }
 
     if (extraButtonsWrap && Array.isArray(config.extraButtons)) {
@@ -90,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
         .filter((b) => b.label && b.url)
         .map(
           (b) =>
-            `<a href="${b.url}" target="_blank" rel="noopener noreferrer" class="btn-extra-link">${escapeHtml(b.label)}</a>`
+            `<a href="${escapeHtml(b.url)}" target="_blank" rel="noopener noreferrer" class="btn-extra-link">${escapeHtml(b.label)}</a>`
         )
         .join("");
     }
@@ -112,16 +124,17 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     ];
 
-    if (!ROSITA_CONFIG.APPS_SCRIPT_URL || ROSITA_CONFIG.APPS_SCRIPT_URL.includes("TU_DEPLOYMENT_ID")) {
+    const scriptUrl = (ROSITA_CONFIG.APPS_SCRIPT_URL || "").trim();
+    if (!scriptUrl || scriptUrl.includes("PEGA_AQUI") || scriptUrl.includes("TU_DEPLOYMENT_ID")) {
       renderCatalog(fallbackItems);
       return;
     }
 
     try {
-      const res = await fetch(`${ROSITA_CONFIG.APPS_SCRIPT_URL}?action=getPublicData`);
+      const res = await fetch(`${scriptUrl}?action=getPublicData&t=${Date.now()}`);
       const data = await res.json();
       if (data.ok) {
-        renderCatalog(data.items && data.items.length ? data.items : fallbackItems);
+        renderCatalog(data.items || []);
         renderLinks(data.config);
       } else {
         renderCatalog(fallbackItems);
