@@ -2,40 +2,53 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Rosita Nail Salon</title>
-  <!-- Tipografías editoriales redondeadas estilo Popeye Magazine / Matcha World -->
+  <!-- Precarga inmediata del logo para que aparezca al instante en la pantalla de carga -->
+  <link rel="preload" as="image" href="assets/LOGO_PNG.png" />
+  <!-- Tipografías estilo Matcha World / Popeye Magazine -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DynaPuff:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
-  <!-- 1. PANTALLA DE CARGA (<= 3 segundos: logo PNG con sombra que viaja al header) -->
+  <!-- Textura editorial tipo papel / revista japonesa + partículas flotantes -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- 1. PANTALLA DE CARGA (máx. 3 segundos: logo PNG con sombra que viaja al header) -->
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo-wrap" id="splash-logo-wrap">
       <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="splash-logo" id="splash-logo" />
     </div>
   </div>
 
-  <!-- 2. APLICACIÓN PRINCIPAL (Estética Popeye Editorial) -->
+  <!-- 2. PANTALLA PRINCIPAL -->
   <div id="main-app" class="main-app">
 
-    <!-- HEADER COMPACTO -->
+    <!-- HEADER EDITORIAL -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a href="#top" class="header-brand" id="header-logo-target">
           <img src="assets/LOGO_PNG.png" alt="Logo Rosita Nail Salon" class="header-logo" id="header-logo" />
           <span class="brand-title">ROSITA NAIL SALON</span>
         </a>
-        <a href="admin.html" class="admin-dot" title="Admin" aria-label="Panel Admin">•</a>
+        <a href="admin.html" class="admin-dot" title="Administración" aria-label="Panel Admin">•</a>
+      </div>
+      <!-- Cinta editorial inspirada en popeyemagazine.jp -->
+      <div class="editorial-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>✦ NAIL ART STUDIO ✦ MANICURA &amp; DISEÑO PERSONALIZADO ✦ SOFT GEL &amp; ACRÍLICO ✦ ROSITA NAIL SALON ✦</span>
+          <span>✦ NAIL ART STUDIO ✦ MANICURA &amp; DISEÑO PERSONALIZADO ✦ SOFT GEL &amp; ACRÍLICO ✦ ROSITA NAIL SALON ✦</span>
+        </div>
       </div>
     </header>
 
-    <!-- SECCIÓN VINICIO: SIN BARRAS NEGRAS, FONDO PURO Y DEGRADADO INFERIOR -->
+    <!-- VIDEO INICIO (VINICIO recortado sin franjas negras + fundido inferior suave) -->
     <section id="top" class="video-hero-section">
-      <div class="video-stage">
+      <div class="video-stage-vinicio">
         <video id="vinicio-video" autoplay loop muted playsinline preload="auto">
           <source src="assets/VINICIO.mp4" type="video/mp4" />
         </video>
@@ -43,22 +56,22 @@
       </div>
     </section>
 
-    <!-- BOTÓN PRINCIPAL WHATSAPP + BOTONES EXTRA -->
+    <!-- BOTÓN COMPACTO DE WHATSAPP + BOTONES EXTRA -->
     <section class="cta-section">
       <div class="container">
         <a id="whatsapp-main-btn"
            href="https://wa.me/50300000000?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20agendar%20una%20cita"
            target="_blank"
            rel="noopener noreferrer"
-           class="btn-whatsapp-hero">
+           class="btn-whatsapp-compact">
           <span class="wa-dot"></span>
-          <span>AGENDAR CITA POR WHATSAPP</span>
+          <span>AGENDAR POR WHATSAPP</span>
         </a>
         <div id="dynamic-extra-buttons" class="extra-buttons-wrap"></div>
       </div>
     </section>
 
-    <!-- CATÁLOGO EDITORIAL COMPACTO (2 COLUMNAS PROPORCIONADAS) -->
+    <!-- GALERÍA DE FOTOS CON DESCRIPCIÓN (TÍTULO, SUBTÍTULO Y PRECIO OPCIONAL) -->
     <section class="gallery-section">
       <div class="container">
         <div id="catalog-grid" class="catalog-grid">
@@ -67,9 +80,9 @@
       </div>
     </section>
 
-    <!-- SECCIÓN VFINAL: DEGRADADO SUPERIOR + VIDEO INTEGRADO AL FONDO -->
+    <!-- VIDEO FINAL (fundido superior suave + VFINAL en bucle ajustado al ancho móvil) -->
     <section class="video-footer-section">
-      <div class="video-stage">
+      <div class="video-stage-vfinal">
         <div class="fade-top"></div>
         <video id="vfinal-video" autoplay loop muted playsinline preload="auto">
           <source src="assets/VFINAL.mp4" type="video/mp4" />
@@ -95,8 +108,8 @@
         <button type="button" id="close-privacy-btn" class="modal-close" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body">
-        <p>En <strong>Rosita Nail Salon</strong> protegemos tus datos personales. La información compartida al contactarnos por WhatsApp o enlaces oficiales se utiliza únicamente para coordinar citas y cotizaciones.</p>
-        <p>No compartimos ni vendemos información a terceros. Todas las fotografías del catálogo pertenecen al portafolio oficial de Rosita Nail Salon.</p>
+        <p>En <strong>Rosita Nail Salon</strong> protegemos tu privacidad. Los datos compartidos al contactarnos vía WhatsApp o enlaces oficiales se utilizan únicamente para coordinar citas y cotizaciones.</p>
+        <p>No compartimos ni vendemos información personal a terceros. Todas las fotografías mostradas forman parte del portafolio oficial de Rosita Nail Salon.</p>
       </div>
     </div>
   </div>
