@@ -1,4 +1,4 @@
-# robots.txt - Rosita Nail Salon
+# robots.txt - Rosita Nail Salon (https://ronasa.fyi)
 # Optimizado para Googlebot, Googlebot-Image, Googlebot-Video y motores de búsqueda
 
 User-agent: Googlebot
@@ -17,4 +17,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/sitemap.xml
+Sitemap: https://ronasa.fyi/sitemap.xml
