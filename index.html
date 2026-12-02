@@ -4,72 +4,72 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rosita Nail Salon</title>
-  <!-- Tipografías estilo editorial / cartoon popeyemagazine.jp -->
+  <!-- Tipografías editoriales redondeadas estilo Popeye Magazine / Matcha World -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
 
-  <!-- 1. PANTALLA DE CARGA (máx. 3 segundos, logo PNG con sombra que viaja al header) -->
+  <!-- 1. PANTALLA DE CARGA (<= 3 segundos: logo PNG con sombra que viaja al header) -->
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo-wrap" id="splash-logo-wrap">
       <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="splash-logo" id="splash-logo" />
     </div>
   </div>
 
-  <!-- 2. PANTALLA PRINCIPAL -->
+  <!-- 2. APLICACIÓN PRINCIPAL (Estética Popeye Editorial) -->
   <div id="main-app" class="main-app">
 
-    <!-- HEADER: recibe el logo desde la pantalla de carga + título estilo Matcha World / Popeye -->
+    <!-- HEADER COMPACTO -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a href="#top" class="header-brand" id="header-logo-target">
           <img src="assets/LOGO_PNG.png" alt="Logo Rosita Nail Salon" class="header-logo" id="header-logo" />
           <span class="brand-title">ROSITA NAIL SALON</span>
         </a>
-        <!-- Acceso discreto para administración (opcional o mediante #admin) -->
-        <a href="admin.html" class="admin-dot" title="Panel de Administración" aria-label="Administración">•</a>
+        <a href="admin.html" class="admin-dot" title="Admin" aria-label="Panel Admin">•</a>
       </div>
     </header>
 
-    <!-- SECCIÓN VIDEO INICIO (VINICIO EN BUCLE + DEGRADADO CON FUNDIDO) -->
+    <!-- SECCIÓN VINICIO: SIN BARRAS NEGRAS, FONDO PURO Y DEGRADADO INFERIOR -->
     <section id="top" class="video-hero-section">
-      <div class="video-frame">
+      <div class="video-stage">
         <video id="vinicio-video" autoplay loop muted playsinline preload="auto">
           <source src="assets/VINICIO.mp4" type="video/mp4" />
         </video>
-        <!-- Degradado inferior que funde el video hacia el fondo -->
         <div class="fade-bottom"></div>
       </div>
     </section>
 
-    <!-- BOTÓN PRINCIPAL DE CONTACTO (REDIRIGE A WHATSAPP) -->
+    <!-- BOTÓN PRINCIPAL WHATSAPP + BOTONES EXTRA -->
     <section class="cta-section">
       <div class="container">
-        <a id="whatsapp-main-btn" href="https://wa.me/50300000000?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20informaci%C3%B3n%20para%20agendar%20una%20cita" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero">
+        <a id="whatsapp-main-btn"
+           href="https://wa.me/50300000000?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20agendar%20una%20cita"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn-whatsapp-hero">
           <span class="wa-dot"></span>
           <span>AGENDAR CITA POR WHATSAPP</span>
         </a>
-        <!-- Botones dinámicos extra agregados desde el panel admin -->
         <div id="dynamic-extra-buttons" class="extra-buttons-wrap"></div>
       </div>
     </section>
 
-    <!-- GALERÍA DE FOTOS CON DESCRIPCIÓN (TÍTULO, SUBTÍTULO Y PRECIO OPCIONAL) -->
+    <!-- CATÁLOGO EDITORIAL COMPACTO (2 COLUMNAS PROPORCIONADAS) -->
     <section class="gallery-section">
       <div class="container">
         <div id="catalog-grid" class="catalog-grid">
-          <!-- Se llena dinámicamente desde Google Apps Script / Backend o respaldo local -->
+          <!-- Renderizado dinámico -->
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN VIDEO FINAL (DEGRADADO SUPERIOR + VFINAL EN BUCLE) -->
+    <!-- SECCIÓN VFINAL: DEGRADADO SUPERIOR + VIDEO INTEGRADO AL FONDO -->
     <section class="video-footer-section">
-      <div class="video-frame">
-        <!-- Degradado superior que funde el contenido con VFINAL -->
+      <div class="video-stage">
         <div class="fade-top"></div>
         <video id="vfinal-video" autoplay loop muted playsinline preload="auto">
           <source src="assets/VFINAL.mp4" type="video/mp4" />
@@ -79,7 +79,7 @@
 
     <!-- FOOTER CON POLÍTICAS DE PRIVACIDAD -->
     <footer class="site-footer">
-      <div class="container footer-inner">
+      <div class="container">
         <button type="button" id="open-privacy-btn" class="privacy-trigger">POLÍTICAS DE PRIVACIDAD</button>
         <p class="copyright">© <span id="current-year"></span> ROSITA NAIL SALON</p>
       </div>
@@ -87,7 +87,7 @@
 
   </div>
 
-  <!-- MODAL DE POLÍTICAS DE PRIVACIDAD -->
+  <!-- MODAL POLÍTICAS DE PRIVACIDAD -->
   <div id="privacy-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
     <div class="modal-card">
       <div class="modal-header">
@@ -95,8 +95,8 @@
         <button type="button" id="close-privacy-btn" class="modal-close" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body">
-        <p>En <strong>Rosita Nail Salon</strong> respetamos tu privacidad. Los datos compartidos al contactarnos vía WhatsApp o enlaces oficiales se utilizan exclusivamente para coordinar citas, cotizaciones y atención personalizada.</p>
-        <p>No vendemos ni compartimos información personal con terceros. Las fotografías exhibidas en nuestro catálogo pertenecen al portafolio oficial de Rosita Nail Salon.</p>
+        <p>En <strong>Rosita Nail Salon</strong> protegemos tus datos personales. La información compartida al contactarnos por WhatsApp o enlaces oficiales se utiliza únicamente para coordinar citas y cotizaciones.</p>
+        <p>No compartimos ni vendemos información a terceros. Todas las fotografías del catálogo pertenecen al portafolio oficial de Rosita Nail Salon.</p>
       </div>
     </div>
   </div>
