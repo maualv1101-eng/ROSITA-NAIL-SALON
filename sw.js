@@ -1,4 +1,4 @@
-const CACHE_NAME = "rosita-precache-v3";
+const CACHE_NAME = "rosita-precache-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",
