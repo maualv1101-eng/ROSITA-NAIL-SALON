@@ -754,3 +754,165 @@ body {
 .admin-item-row img { width: 46px; height: 46px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--ink); flex-shrink: 0; }
 .admin-item-meta { flex: 1; min-width: 0; font-size: 0.82rem; overflow: hidden; }
 .btn-delete-item { background: #ffe3e3; color: #c92a2a; border: 1.5px solid var(--ink); border-radius: 8px; padding: 0.32rem 0.6rem; font-weight: 700; font-size: 0.72rem; cursor: pointer; flex-shrink: 0; }
+
+
+/* =========================================================
+   8. BRUMA NEGRA DINÁMICA EN ESCRITORIO + MODAL TARJETA WHATSAPP
+   ========================================================= */
+.desktop-side-mist {
+  display: none;
+}
+
+@media (min-width: 540px) {
+  .desktop-side-mist {
+    display: block;
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 120;
+    background: linear-gradient(
+      90deg,
+      rgba(6, 5, 6, 0.97) 0%,
+      rgba(10, 8, 9, 0.92) max(0px, calc(50% - 340px)),
+      rgba(14, 11, 12, 0.56) max(0px, calc(50% - 255px)),
+      rgba(18, 14, 15, 0) max(0px, calc(50% - 213px)),
+      rgba(18, 14, 15, 0) min(100%, calc(50% + 213px)),
+      rgba(14, 11, 12, 0.56) min(100%, calc(50% + 255px)),
+      rgba(10, 8, 9, 0.92) min(100%, calc(50% + 340px)),
+      rgba(6, 5, 6, 0.97) 100%
+    );
+  }
+}
+
+.photo-card {
+  cursor: pointer;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.photo-card.is-visible:hover {
+  transform: translate(-1px, -2px) scale(1);
+  box-shadow: 4px 5px 0px var(--ink);
+}
+
+.photo-card.is-visible:active {
+  transform: translate(1.5px, 1.5px) scale(0.995);
+  box-shadow: 1.5px 1.5px 0px var(--ink);
+}
+
+.card-booking-modal {
+  max-width: 400px;
+}
+
+.card-booking-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: 14px;
+  padding: 0.62rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-booking-thumb {
+  width: 84px;
+  height: 84px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #fff5f8;
+}
+
+.card-booking-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-booking-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.card-booking-details h3 {
+  margin: 0 !important;
+  font-size: 0.95rem !important;
+  color: var(--ink);
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.card-booking-details p {
+  margin: 0 !important;
+  font-size: 0.78rem !important;
+  color: var(--muted);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.card-booking-details .photo-price {
+  margin-top: 0.28rem;
+}
+
+.card-countdown-box {
+  margin-bottom: 0.85rem;
+  padding: 0.65rem 0.75rem !important;
+}
+
+.card-countdown-text {
+  margin-bottom: 0.48rem !important;
+  font-size: 0.8rem !important;
+  color: var(--ink) !important;
+  text-align: center;
+}
+
+.card-countdown-text strong {
+  display: inline-block;
+  min-width: 1.2em;
+  color: var(--pink-dark);
+  font-size: 0.96rem;
+}
+
+.card-countdown-track {
+  width: 100%;
+  height: 8px;
+  background: #ffffff;
+  border: 1.3px solid var(--ink);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.card-countdown-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--pink-main);
+  transform-origin: left center;
+  transition: width 1s linear;
+}
+
+.card-booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.card-action-primary {
+  width: 100%;
+  cursor: pointer;
+}
+
+.card-action-cancel {
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+}
