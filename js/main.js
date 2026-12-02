@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const siteFooter = document.getElementById("site-footer");
   const vinicioVideo = document.getElementById("vinicio-video");
   const vfinalVideo = document.getElementById("vfinal-video");
+  const desktopMistController = initDesktopOceanMist();
 
   // Registrar Service Worker para pre-caché de recursos e imágenes
   if ("serviceWorker" in navigator) {
@@ -67,6 +68,9 @@ document.addEventListener("DOMContentLoaded", () => {
       triggerLogoRipple();
       splashScreen.classList.add("fade-out");
       ensureVideosPlaying();
+      if (desktopMistController) {
+        desktopMistController.startOnce();
+      }
     }, 1150);
   };
 
@@ -711,4 +715,182 @@ function formatPriceDisplay(rawPrice) {
     return "$" + clean;
   }
   return clean;
+}
+function initDesktopOceanMist() {
+  const container = document.getElementById("desktop-side-mist");
+  const canvas = document.getElementById("desktop-mist-canvas");
+  if (!container || !canvas) return null;
+
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  // Se ejecuta UNA sola vez al salir de la pantalla de carga hasta reiniciar la página
+  let hasStarted = false;
+  let entranceStartTime = 0;
+  const ENTRANCE_DURATION_MS = 4000; // 4 segundos de fundido y avance hacia el centro
+
+  // Capas de olas dinámicas para las orillas izquierda y derecha
+  const waveLayers = [
+    {
+      offset: 28,
+      amp1: 18,
+      amp2: 9,
+      freq1: 0.0085,
+      freq2: 0.019,
+      speed1: 0.0014,
+      speed2: -0.0021,
+      phase: 0.0,
+      innerAlpha: 0.0,
+      midAlpha: 0.34,
+      outerAlpha: 0.96,
+      featherWidth: 115
+    },
+    {
+      offset: 10,
+      amp1: 22,
+      amp2: 11,
+      freq1: 0.0072,
+      freq2: 0.016,
+      speed1: -0.0011,
+      speed2: 0.0018,
+      phase: 2.1,
+      innerAlpha: 0.0,
+      midAlpha: 0.44,
+      outerAlpha: 0.94,
+      featherWidth: 95
+    },
+    {
+      offset: -6,
+      amp1: 15,
+      amp2: 8,
+      freq1: 0.0105,
+      freq2: 0.022,
+      speed1: 0.0017,
+      speed2: 0.0012,
+      phase: 4.3,
+      innerAlpha: 0.0,
+      midAlpha: 0.26,
+      outerAlpha: 0.88,
+      featherWidth: 80
+    }
+  ];
+
+  function drawSideWaveLayer(side, baseShoreX, now, layer, globalFade, surgeOffset) {
+    const isLeft = side === "left";
+    const dir = isLeft ? 1 : -1;
+    const step = 12;
+
+    ctx.save();
+    if ("filter" in ctx) {
+      ctx.filter = "blur(14px)";
+    }
+
+    ctx.beginPath();
+    if (isLeft) {
+      ctx.moveTo(-40, -30);
+    } else {
+      ctx.moveTo(width + 40, -30);
+    }
+
+    let minEdgeX = width;
+    let maxEdgeX = 0;
+
+    for (let y = -30; y <= height + 30; y += step) {
+      const wave1 = Math.sin(y * layer.freq1 + now * layer.speed1 + layer.phase) * layer.amp1;
+      const wave2 = Math.sin(y * layer.freq2 + now * layer.speed2 + layer.phase * 1.6) * layer.amp2;
+      const swell = Math.cos(y * 0.004 - now * 0.0009 + layer.phase) * 6;
+      const edgeX = baseShoreX + dir * (layer.offset + wave1 + wave2 + swell + surgeOffset);
+
+      if (edgeX < minEdgeX) minEdgeX = edgeX;
+      if (edgeX > maxEdgeX) maxEdgeX = edgeX;
+
+      ctx.lineTo(edgeX, y);
+    }
+
+    if (isLeft) {
+      ctx.lineTo(-40, height + 30);
+    } else {
+      ctx.lineTo(width + 40, height + 30);
+    }
+    ctx.closePath();
+
+    // Degradado suave desde el borde exterior oscuro hacia la orilla ondulada
+    let grad;
+    if (isLeft) {
+      const shoreX = Math.max(0, maxEdgeX);
+      const featherStart = Math.max(0, shoreX - layer.featherWidth);
+      grad = ctx.createLinearGradient(0, 0, Math.max(1, shoreX + 12), 0);
+      grad.addColorStop(0, `rgba(6, 5, 6, ${(layer.outerAlpha * globalFade).toFixed(3)})`);
+      const midStop = Math.min(0.95, Math.max(0.05, featherStart / Math.max(1, shoreX + 12)));
+      grad.addColorStop(midStop, `rgba(10, 8, 9, ${(layer.midAlpha * globalFade).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(16, 13, 14, ${(layer.innerAlpha * globalFade).toFixed(3)})`);
+    } else {
+      const shoreX = Math.min(width, minEdgeX);
+      const featherEnd = Math.min(width, shoreX + layer.featherWidth);
+      const span = Math.max(1, width - (shoreX - 12));
+      grad = ctx.createLinearGradient(width, 0, Math.max(0, shoreX - 12), 0);
+      grad.addColorStop(0, `rgba(6, 5, 6, ${(layer.outerAlpha * globalFade).toFixed(3)})`);
+      const midStop = Math.min(0.95, Math.max(0.05, (width - featherEnd) / span));
+      grad.addColorStop(midStop, `rgba(10, 8, 9, ${(layer.midAlpha * globalFade).toFixed(3)})`);
+      grad.addColorStop(1, `rgba(16, 13, 14, ${(layer.innerAlpha * globalFade).toFixed(3)})`);
+    }
+
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function renderFrame(now) {
+    if (!hasStarted) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Solo dibujar en vista escritorio (>= 540px)
+    if (width >= 540) {
+      const elapsed = Math.max(0, now - entranceStartTime);
+      const rawProgress = Math.min(1, elapsed / ENTRANCE_DURATION_MS);
+
+      // Curva suave de desaceleración durante los 4 segundos
+      const easeProgress = 1 - Math.pow(1 - rawProgress, 3);
+      // Fundido progresivo de opacidad durante los 4 segundos
+      const globalFade = Math.min(1, Math.pow(rawProgress, 0.72));
+
+      // Límites exactos de la columna central (410px)
+      const halfCenter = 205;
+      const targetLeftShore = Math.max(0, width / 2 - halfCenter);
+      const targetRightShore = Math.min(width, width / 2 + halfCenter);
+
+      // Avance desde los extremos hacia el centro durante los 4 segundos
+      const currentLeftShore = targetLeftShore * easeProgress;
+      const currentRightShore = width - (width - targetRightShore) * easeProgress;
+
+      // Impulso de marea entrante que se calma al llegar al centro
+      const incomingSurge = Math.sin(rawProgress * Math.PI) * 14;
+
+      for (let i = 0; i < waveLayers.length; i++) {
+        const layer = waveLayers[i];
+        drawSideWaveLayer("left", currentLeftShore, now, layer, globalFade, incomingSurge);
+        drawSideWaveLayer("right", currentRightShore, now, layer, globalFade, incomingSurge);
+      }
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  return {
+    startOnce() {
+      if (hasStarted) return;
+      hasStarted = true;
+      entranceStartTime = performance.now();
+      requestAnimationFrame(renderFrame);
+    }
+  };
 }
