@@ -205,7 +205,8 @@ document.addEventListener("DOMContentLoaded", () => {
       .map((item) => {
         const hasTitle = item.titulo && String(item.titulo).trim() !== "";
         const hasSubtitle = item.subtitulo && String(item.subtitulo).trim() !== "";
-        const hasPrice = item.precio && String(item.precio).trim() !== "";
+        const formattedPrice = formatPriceDisplay(item.precio);
+        const hasPrice = formattedPrice !== "";
 
         const titleHtml = hasTitle
           ? `<h3 class="photo-title">${escapeHtml(item.titulo)}</h3>`
@@ -216,7 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
           : "";
 
         const priceHtml = hasPrice
-          ? `<span class="photo-price">${escapeHtml(item.precio)}</span>`
+          ? `<span class="photo-price">${escapeHtml(formattedPrice)}</span>`
           : "";
 
         const infoBlockHtml =
@@ -493,4 +494,23 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function formatPriceDisplay(rawPrice) {
+  if (rawPrice === null || rawPrice === undefined) return "";
+  let clean = String(rawPrice).replace(/^'+/, "").trim();
+  if (!clean) return "";
+
+  const numericCandidate = clean.replace(/^\$\s*/, "").replace(/,/g, ".");
+  if (/^\d+(?:\.\d+)?$/.test(numericCandidate)) {
+    const num = parseFloat(numericCandidate);
+    if (!Number.isNaN(num)) {
+      return "$" + num.toFixed(2);
+    }
+  }
+
+  if (!clean.includes("$") && /^\d/.test(clean)) {
+    return "$" + clean;
+  }
+  return clean;
 }
