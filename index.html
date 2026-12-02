@@ -120,7 +120,7 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
 
-  <!-- 1. PANTALLA DE CARGA (máx. 3 segundos: logo PNG con sombra que viaja al header) -->
+  <!-- 1. PANTALLA DE CARGA (transición suave hacia el header + efecto de onda al colocarse) -->
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo-wrap" id="splash-logo-wrap">
       <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="splash-logo" id="splash-logo" width="215" height="215" />
@@ -130,11 +130,13 @@
   <!-- 2. PANTALLA PRINCIPAL -->
   <div id="main-app" class="main-app">
 
-    <!-- HEADER LIMPIO -->
+    <!-- HEADER DEGRADADO FUNDIDO CON CONTRACCIÓN AL DESPLAZARSE -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a href="#top" class="header-brand" id="header-logo-target" aria-label="Rosita Nail Salon - Inicio">
-          <img src="assets/LOGO_PNG.png" alt="Logo Rosita Nail Salon" class="header-logo" id="header-logo" width="40" height="40" />
+          <span class="header-logo-slot" id="header-logo-slot">
+            <img src="assets/LOGO_PNG.png" alt="Logo Rosita Nail Salon" class="header-logo" id="header-logo" width="42" height="42" />
+          </span>
           <h1 class="brand-title">ROSITA NAIL SALON</h1>
         </a>
         <a href="admin.html" class="admin-dot" title="Administración" aria-label="Panel de Administración" rel="nofollow">•</a>
@@ -142,7 +144,7 @@
     </header>
 
     <main id="main-content">
-      <!-- VIDEO INICIO (VINICIO en bucle + fundido blanco inferior reforzado) -->
+      <!-- VIDEO INICIO (VINICIO en bucle + fundido blanco suave) -->
       <section id="top" class="video-hero-section" aria-label="Animación de bienvenida Rosita Nail Salon">
         <div class="video-stage-vinicio">
           <video id="vinicio-video" autoplay loop muted playsinline preload="auto" poster="assets/LOGO_PNG.png">
@@ -153,10 +155,10 @@
       </section>
 
       <!-- BOTÓN COMPACTO DE WHATSAPP + BOTONES EXTRA -->
-      <section class="cta-section" aria-label="Contacto y reservación de citas">
+      <section class="cta-section reveal-block" aria-label="Contacto y reservación de citas">
         <div class="container">
           <a id="whatsapp-main-btn"
-             href="https://wa.me/50300000000?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20agendar%20una%20cita"
+             href="https://wa.me/50373922070?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20agendar%20una%20cita"
              target="_blank"
              rel="noopener noreferrer"
              class="btn-whatsapp-compact">
@@ -172,7 +174,7 @@
         <div class="container">
           <h2 class="sr-only">Catálogo de Diseños de Uñas, Manicura y Nail Art</h2>
           <div id="catalog-grid" class="catalog-grid">
-            <!-- Renderizado dinámico desde Google Apps Script / Backend -->
+            <!-- Renderizado dinámico con pre-caché desde Google Drive -->
           </div>
           <noscript>
             <p>Bienvenido a Rosita Nail Salon (ronasa.fyi). Especialistas en manicura, esmaltado semipermanente, soft gel, uñas acrílicas y diseño personalizado a mano alzada.</p>
@@ -180,37 +182,71 @@
         </div>
       </section>
 
-      <!-- VIDEO FINAL (fundido blanco superior reforzado + VFINAL en bucle) -->
-      <section class="video-footer-section" aria-label="Cierre animado Rosita Nail Salon">
+      <!-- VIDEO FINAL (fundido blanco superior + VFINAL en bucle) -->
+      <section class="video-footer-section reveal-block" aria-label="Cierre animado Rosita Nail Salon">
         <div class="video-stage-vfinal">
           <div class="fade-top"></div>
           <video id="vfinal-video" autoplay loop muted playsinline preload="auto" poster="assets/LOGO_PNG.png">
             <source src="assets/VFINAL.mp4" type="video/mp4" />
           </video>
+          <div class="fade-bottom-footer"></div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER CON POLÍTICAS DE PRIVACIDAD -->
-    <footer class="site-footer">
+    <!-- FOOTER DEGRADADO FUNDIDO SIN BORDES -->
+    <footer class="site-footer" id="site-footer">
       <div class="container">
         <button type="button" id="open-privacy-btn" class="privacy-trigger">POLÍTICAS DE PRIVACIDAD</button>
-        <p class="copyright">© <span id="current-year"></span> ROSITA NAIL SALON</p>
+        <p class="copyright">© 2027 ROSITA NAIL SALON</p>
       </div>
     </footer>
 
   </div>
 
-  <!-- MODAL POLÍTICAS DE PRIVACIDAD -->
+  <!-- MODAL POLÍTICAS DE PRIVACIDAD Y TRATAMIENTO DE DATOS (2027) -->
   <div id="privacy-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
-    <div class="modal-card">
+    <div class="modal-card privacy-modal-card">
       <div class="modal-header">
-        <h2 id="privacy-title">Políticas de Privacidad</h2>
+        <h2 id="privacy-title">Política de Privacidad y Tratamiento de Datos</h2>
         <button type="button" id="close-privacy-btn" class="modal-close" aria-label="Cerrar">✕</button>
       </div>
       <div class="modal-body">
-        <p>En <strong>Rosita Nail Salon</strong> protegemos tu privacidad. Los datos compartidos al contactarnos vía WhatsApp o enlaces oficiales se utilizan únicamente para coordinar citas y cotizaciones.</p>
-        <p>No compartimos ni vendemos información personal a terceros. Todas las fotografías mostradas forman parte del portafolio oficial de Rosita Nail Salon.</p>
+        <p class="policy-meta">
+          <strong>Rosita Nail Salon</strong> · Sitio oficial: <strong>ronasa.fyi</strong><br />
+          Vigencia y última actualización: <strong>2027</strong>
+        </p>
+
+        <h3>1. Responsable Técnico y Desarrollo</h3>
+        <p>
+          El desarrollo técnico, diseño y administración del portal <strong>ronasa.fyi</strong> está a cargo de
+          <strong>Tec. Mauricio Alvarado</strong> (<em>Departamento de Sistemas Informáticos</em>). Este proyecto es independiente y opera exclusivamente para <strong>Rosita Nail Salon</strong>.
+        </p>
+
+        <h3>2. Uso de Datos y Contacto</h3>
+        <p>
+          No vendemos, alquilamos ni comercializamos información personal. Los datos que compartas voluntariamente al escribirnos por WhatsApp, Instagram u otros enlaces oficiales se utilizan únicamente para agendar citas, responder consultas y brindar atención personalizada.
+        </p>
+
+        <h3>3. Caché Local y Proveedores Tecnológicos</h3>
+        <p>
+          El sitio utiliza almacenamiento local del navegador (caché) únicamente para agilizar la carga de fotografías del catálogo y ofrecer una navegación fluida. La infraestructura se apoya en servicios externos como <strong>GitHub Pages</strong> y <strong>Google Drive / Apps Script</strong>, sujetos a sus propias políticas de seguridad.
+        </p>
+
+        <h3>4. Inspiración, Tipografías y Uso de IA</h3>
+        <p>
+          Se reconoce y respeta la autoría original de las fuentes tipográficas empleadas (como estilos redondeados inspirados en <em>Matcha World</em> y recursos abiertos de <em>Google Fonts</em>), así como las referencias de diseño editorial que sirvieron únicamente como inspiración creativa. Algunos elementos visuales, ilustraciones y animaciones de apoyo fueron creados o asistidos mediante <strong>herramientas generativas de Inteligencia Artificial</strong> de forma original para la identidad de la marca.
+        </p>
+
+        <h3>5. Contacto del Desarrollador</h3>
+        <p class="policy-contact-box">
+          <strong>Tec. Mauricio Alvarado</strong> — Dep. de Sistemas Informáticos<br />
+          Correo: <a href="mailto:mau.alvarado1101@gmail.com">mau.alvarado1101@gmail.com</a><br />
+          Teléfono / WhatsApp: <a href="https://wa.me/50362922272" target="_blank" rel="noopener noreferrer">+503 6292 2272</a><br />
+          Ubicación técnica: Residencial Altavista, Ilopango, San Salvador, El Salvador.
+        </p>
+
+        <p class="policy-footer-note">© 2027 Rosita Nail Salon · Desarrollado por Tec. Mauricio Alvarado (Dep. de Sistemas Informáticos).</p>
       </div>
     </div>
   </div>
