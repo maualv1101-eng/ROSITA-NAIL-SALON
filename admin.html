@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin | Rosita Nail Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="admin-body">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="header-brand">
+        <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="header-logo visible" />
+        <span class="brand-title">ROSITA ADMIN</span>
+      </a>
+      <a href="index.html" class="btn-back-site">← Ver Sitio</a>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+
+    <!-- VISTA 1: LOGIN DE SEGURIDAD -->
+    <section id="login-view" class="admin-card login-card">
+      <h1>Acceso Restringido</h1>
+      <p>Inicia sesión para gestionar fotos, descripciones, precios y botones en Google Drive.</p>
+      <form id="admin-login-form" class="admin-form">
+        <div class="field">
+          <label for="admin-user">Usuario</label>
+          <input type="text" id="admin-user" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="admin-pass">Contraseña</label>
+          <input type="password" id="admin-pass" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-admin-primary">Entrar al Panel</button>
+        <p id="login-error" class="status-msg error"></p>
+      </form>
+    </section>
+
+    <!-- VISTA 2: PANEL DE GESTIÓN (OCULTO HASTA AUTENTICAR TOKEN EN BACKEND) -->
+    <section id="dashboard-view" class="hidden">
+
+      <div class="admin-topbar">
+        <h2>Panel de Contenido</h2>
+        <button type="button" id="logout-btn" class="btn-admin-outline">Cerrar Sesión</button>
+      </div>
+
+      <div class="admin-grid">
+        <!-- BLOQUE A: SUBIR FOTO + TÍTULO + SUBTÍTULO + PRECIO OPCIONAL -->
+        <div class="admin-card">
+          <h3>Subir Diseño a Google Drive</h3>
+          <form id="upload-item-form" class="admin-form">
+            <div class="field">
+              <label for="item-image">Imagen (JPG / PNG / WEBP)</label>
+              <input type="file" id="item-image" accept="image/*" required />
+            </div>
+            <div class="field">
+              <label for="item-title">Título</label>
+              <input type="text" id="item-title" placeholder="Ej. Set Aura Rosa 3D" required />
+            </div>
+            <div class="field">
+              <label for="item-subtitle">Subtítulo / Descripción</label>
+              <textarea id="item-subtitle" rows="2" placeholder="Ej. Soft gel con relieve cromado y brillo espejo"></textarea>
+            </div>
+            <div class="field">
+              <label for="item-price">Precio (Opcional — si lo dejas vacío no se muestra)</label>
+              <input type="text" id="item-price" placeholder="Ej. $25.00" />
+            </div>
+            <button type="submit" id="btn-upload-submit" class="btn-admin-primary">Guardar en Drive y Publicar</button>
+            <p id="upload-status" class="status-msg"></p>
+          </form>
+        </div>
+
+        <!-- BLOQUE B: CONFIGURAR BOTÓN PRINCIPAL Y BOTONES CON ENLACES -->
+        <div class="admin-card">
+          <h3>Botones y Enlaces</h3>
+          <form id="links-form" class="admin-form">
+            <div class="field">
+              <label for="wa-number">Número de WhatsApp Principal (con código país)</label>
+              <input type="text" id="wa-number" placeholder="50370000000" required />
+            </div>
+            <div class="field">
+              <label for="wa-text">Texto del Botón Principal</label>
+              <input type="text" id="wa-text" placeholder="AGENDAR CITA POR WHATSAPP" required />
+            </div>
+            <hr class="divider" />
+            <h4>Agregar Botón Extra con Enlace</h4>
+            <div class="field">
+              <label for="extra-btn-label">Texto del Botón (ej. Instagram / TikTok / Ubicación)</label>
+              <input type="text" id="extra-btn-label" placeholder="Ver Instagram @rositanails" />
+            </div>
+            <div class="field">
+              <label for="extra-btn-url">URL del Enlace</label>
+              <input type="url" id="extra-btn-url" placeholder="https://instagram.com/..." />
+            </div>
+            <button type="submit" class="btn-admin-primary">Guardar Enlaces</button>
+            <p id="links-status" class="status-msg"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- BLOQUE C: EDITAR / ELIMINAR ELEMENTOS PUBLICADOS -->
+      <div class="admin-card mt-2">
+        <h3>Publicaciones Actuales</h3>
+        <div id="admin-items-list" class="admin-items-list">
+          <p>Cargando publicaciones...</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,608 @@
+/* =========================================================
+   ROSITA NAIL SALON — ESTILO EDITORIAL POP + CARTOON RETRO
+   Inspirado en popeyemagazine.jp + tipografía Matcha World
+   ========================================================= */
+
+@font-face {
+  font-family: 'Matcha World';
+  src: url('../assets/MatchaWorld.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-page: #fffafa;
+  --bg-soft-pink: #f8eeee;
+  --pink-polish: #d65a7e;
+  --pink-deep: #b53d60;
+  --cream-hat: #f5e6d3;
+  --ink: #161616;
+  --muted: #665d60;
+  --border-ink: 2px solid #161616;
+  --shadow-pop: 4px 4px 0px #161616;
+  --font-display: 'Matcha World', 'Fredoka', cursive, sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  /* Cursor personalizado con brocha de esmalte (imagen 6) */
+  cursor: url('../assets/cursor-brush.png') 4 28, auto;
+}
+
+a, button, input[type="submit"], .privacy-trigger {
+  cursor: url('../assets/cursor-brush.png') 4 28, pointer;
+}
+
+.container {
+  width: min(760px, 92%);
+  margin: 0 auto;
+}
+
+/* =========================================================
+   1. PANTALLA DE CARGA (MÁXIMO 3 SEGUNDOS)
+   ========================================================= */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-logo-wrap {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  will-change: transform;
+}
+
+.splash-logo {
+  width: min(270px, 68vw);
+  height: auto;
+  display: block;
+  /* Sombra retro fiel a tu boceto de pantalla de carga */
+  filter: drop-shadow(12px 10px 0px rgba(0, 0, 0, 0.18));
+  animation: popInLogo 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popInLogo {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   2. PANTALLA PRINCIPAL Y TRANSICIÓN DE FUNDIDO
+   ========================================================= */
+.main-app {
+  opacity: 0;
+  transition: opacity 0.75s ease;
+}
+
+.main-app.revealed {
+  opacity: 1;
+}
+
+/* HEADER */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(248, 238, 238, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid rgba(22, 22, 22, 0.12);
+}
+
+.header-inner {
+  width: min(860px, 94%);
+  margin: 0 auto;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.header-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.header-logo.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.8vw, 1.75rem);
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.admin-dot {
+  position: absolute;
+  right: 4px;
+  color: rgba(22, 22, 22, 0.18);
+  text-decoration: none;
+  font-size: 1.4rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.admin-dot:hover {
+  color: var(--pink-polish);
+}
+
+/* =========================================================
+   3. VIDEOS EN BUCLE CON DEGRADADO Y FUNDIDO (VINICIO / VFINAL)
+   ========================================================= */
+.video-hero-section,
+.video-footer-section {
+  width: 100%;
+  background: #ffffff;
+}
+
+.video-frame {
+  position: relative;
+  width: min(640px, 100%);
+  margin: 0 auto;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.video-frame video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* Degradado inferior que funde VINICIO hacia abajo */
+.fade-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 95px;
+  background: linear-gradient(to bottom, rgba(255, 250, 250, 0) 0%, var(--bg-page) 100%);
+  pointer-events: none;
+}
+
+/* Degradado superior que funde el contenido con VFINAL */
+.fade-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 95px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0) 0%, var(--bg-page) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =========================================================
+   4. BOTÓN PRINCIPAL DE CONTACTO (WHATSAPP) + EXTRAS
+   ========================================================= */
+.cta-section {
+  padding: 1rem 0 2.5rem;
+  text-align: center;
+}
+
+.btn-whatsapp-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: min(440px, 100%);
+  padding: 1rem 1.75rem;
+  background: var(--pink-polish);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: var(--border-ink);
+  border-radius: 999px;
+  box-shadow: var(--shadow-pop);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.btn-whatsapp-hero:hover {
+  background: var(--pink-deep);
+  transform: translate(-1px, -1px);
+  box-shadow: 6px 6px 0px var(--ink);
+}
+
+.btn-whatsapp-hero:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px var(--ink);
+}
+
+.wa-dot {
+  width: 10px;
+  height: 10px;
+  background: #67f58c;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+.extra-buttons-wrap {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+}
+
+.btn-extra-link {
+  display: inline-block;
+  padding: 0.55rem 1.2rem;
+  background: var(--cream-hat);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: var(--border-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* =========================================================
+   5. GALERÍA DE FOTOS CON DESCRIPCIÓN (2 COLUMNAS COMO BOCETO)
+   ========================================================= */
+.gallery-section {
+  padding: 1rem 0 3rem;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.photo-card {
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease;
+}
+
+.photo-card:hover {
+  transform: translateY(-3px);
+}
+
+.photo-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ece7e7;
+  overflow: hidden;
+  border-bottom: var(--border-ink);
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-info {
+  padding: 0.95rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.photo-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.photo-subtitle {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.photo-price {
+  margin-top: 0.4rem;
+  align-self: flex-start;
+  background: var(--cream-hat);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--pink-deep);
+}
+
+/* =========================================================
+   6. FOOTER & POLÍTICAS DE PRIVACIDAD
+   ========================================================= */
+.site-footer {
+  background: var(--bg-soft-pink);
+  border-top: 1.5px solid rgba(22, 22, 22, 0.12);
+  padding: 1.5rem 0 2rem;
+  text-align: center;
+}
+
+.privacy-trigger {
+  background: none;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.copyright {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* MODAL PRIVACIDAD */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(22, 22, 22, 0.55);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 var(--ink);
+  max-width: 480px;
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.modal-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.modal-close {
+  background: var(--cream-hat);
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-weight: 700;
+}
+
+.modal-body p {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================================
+   7. ESTILOS DEL PANEL ADMIN (admin.html)
+   ========================================================= */
+.hidden {
+  display: none !important;
+}
+
+.admin-body {
+  background: #faf5f5;
+}
+
+.admin-main {
+  padding: 2rem 0 4rem;
+}
+
+.login-card {
+  max-width: 420px;
+  margin: 2rem auto;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.admin-card {
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-pop);
+}
+
+.admin-card h1, .admin-card h2, .admin-card h3 {
+  font-family: var(--font-display);
+  margin-bottom: 0.5rem;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.admin-form .field {
+  margin-top: 0.9rem;
+}
+
+.admin-form label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+
+.admin-form input,
+.admin-form textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: var(--border-ink);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.btn-admin-primary {
+  margin-top: 1.15rem;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  background: var(--pink-polish);
+  color: #ffffff;
+  font-family: var(--font-display);
+  border: var(--border-ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.btn-admin-outline, .btn-back-site {
+  padding: 0.45rem 1rem;
+  background: var(--cream-hat);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: var(--border-ink);
+  border-radius: 999px;
+}
+
+.btn-back-site {
+  position: absolute;
+  right: 0;
+}
+
+.divider {
+  margin: 1.2rem 0;
+  border: none;
+  border-top: 1.5px dashed rgba(22, 22, 22, 0.2);
+}
+
+.mt-2 {
+  margin-top: 1.5rem;
+}
+
+.status-msg {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-msg.error {
+  color: #c92a2a;
+}
+
+.status-msg.ok {
+  color: #2b8a3e;
+}
+
+.admin-items-list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.admin-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  background: #fffafa;
+}
+
+.admin-item-row img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1.5px solid var(--ink);
+}
+
+.admin-item-meta {
+  flex: 1;
+}
+
+.btn-delete-item {
+  background: #ffe3e3;
+  color: #c92a2a;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 0.4rem 0.75rem;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .catalog-grid {
+    gap: 0.9rem;
+  }
+  .photo-info {
+    padding: 0.75rem;
+  }
+}
