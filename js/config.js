@@ -2,8 +2,8 @@
  * Configuración de conexión entre GitHub Pages y Google Apps Script
  */
 const ROSITA_CONFIG = {
-  // Pega aquí la URL de tu implementación de Google Apps Script (termina en /exec)
-  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw_SK4outbvCVtLItgwsVsgLmYJxK6GbMr-ZaPOp6RYetKgJ1Oaah_t0wW6gtvhHlurHA/exec",
+
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycby-nA3djjK1VE2jmplIAqGDNySE6gKiQarfA2RDh_Q3Mkjn1foZ4mLmHxjEUUCVmgApKg/exec",
 
   // Valores de respaldo mientras conectas el backend
   DEFAULT_WHATSAPP: "50373922070",
