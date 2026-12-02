@@ -3,14 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Rosita Nail Salon</title>
+
+  <!-- =========================================================
+       SEO PRINCIPAL PARA GOOGLE SEARCH & BOTS
+       ========================================================= -->
+  <title>Rosita Nail Salon | Manicura, Soft Gel, Acrílico y Nail Art</title>
+  <meta name="description" content="Rosita Nail Salon: estudio especializado en manicura, esmaltado semipermanente, soft gel, uñas acrílicas y diseños personalizados a mano alzada. Agenda tu cita por WhatsApp." />
+  <meta name="keywords" content="Rosita Nail Salon, salón de uñas, manicura, nail art, uñas acrílicas, soft gel, esmaltado semipermanente, diseño de uñas, uñas personalizadas, El Salvador" />
+  <meta name="author" content="Rosita Nail Salon" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="theme-color" content="#fce6ec" />
+
+  <!-- URL Canónica e Idioma -->
+  <link rel="canonical" href="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/" />
+  <link rel="alternate" hreflang="es-SV" href="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/" />
+  <link rel="alternate" hreflang="es" href="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/" />
+  <link rel="alternate" hreflang="x-default" href="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/" />
+
+  <!-- Iconos y Web Manifest -->
+  <link rel="icon" type="image/png" href="assets/LOGO_PNG.png" />
+  <link rel="apple-touch-icon" href="assets/LOGO_PNG.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Open Graph (WhatsApp, Instagram, Facebook, Google Discover) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rosita Nail Salon" />
+  <meta property="og:locale" content="es_SV" />
+  <meta property="og:title" content="Rosita Nail Salon | Nail Art, Soft Gel y Manicura Personalizada" />
+  <meta property="og:description" content="Descubre nuestro catálogo de diseños de uñas, esmaltado semipermanente, soft gel y arte a mano alzada. Agenda tu cita por WhatsApp." />
+  <meta property="og:url" content="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/" />
+  <meta property="og:image" content="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/assets/LOGO_PNG.png" />
+  <meta property="og:image:alt" content="Logo oficial de Rosita Nail Salon" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rosita Nail Salon | Nail Art y Manicura" />
+  <meta name="twitter:description" content="Estudio de uñas especializado en manicura, soft gel, acrílico y diseños personalizados." />
+  <meta name="twitter:image" content="https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/assets/LOGO_PNG.png" />
+
+  <!-- Datos Estructurados Schema.org (JSON-LD para Google Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NailSalon",
+    "name": "Rosita Nail Salon",
+    "url": "https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/",
+    "logo": "https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/assets/LOGO_PNG.png",
+    "image": "https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/assets/LOGO_PNG.png",
+    "description": "Estudio de uñas especializado en manicura, esmaltado semipermanente, soft gel, uñas acrílicas y diseños personalizados a mano alzada.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "El Salvador"
+    },
+    "priceRange": "$$",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Manicura y Nail Art",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Set Clásico Rosita",
+            "description": "Esmaltado semipermanente con brillo espejo"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Diseño Personalizado",
+            "description": "Arte a mano alzada adaptado a tu estilo"
+          }
+        }
+      ]
+    }
+  }
+  </script>
+
   <!-- Precarga inmediata del logo para la pantalla de carga -->
   <link rel="preload" as="image" href="assets/LOGO_PNG.png" />
-  <!-- Tipografías estilo Matcha World / Popeye Magazine -->
+
+  <!-- Tipografías estilo Matcha World -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DynaPuff:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
 </head>
 <body>
 
@@ -21,67 +113,73 @@
   <!-- 1. PANTALLA DE CARGA (máx. 3 segundos: logo PNG con sombra que viaja al header) -->
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo-wrap" id="splash-logo-wrap">
-      <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="splash-logo" id="splash-logo" />
+      <img src="assets/LOGO_PNG.png" alt="Rosita Nail Salon" class="splash-logo" id="splash-logo" width="215" height="215" />
     </div>
   </div>
 
   <!-- 2. PANTALLA PRINCIPAL -->
   <div id="main-app" class="main-app">
 
-    <!-- HEADER LIMPIO (SIN CARRUSEL) -->
+    <!-- HEADER LIMPIO -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
-        <a href="#top" class="header-brand" id="header-logo-target">
-          <img src="assets/LOGO_PNG.png" alt="Logo Rosita Nail Salon" class="header-logo" id="header-logo" />
-          <span class="brand-title">ROSITA NAIL SALON</span>
+        <a href="#top" class="header-brand" id="header-logo-target" aria-label="Rosita Nail Salon - Inicio">
+          <img src="assets/LOGO_PNG.png" alt="Logo Rosita Nail Salon" class="header-logo" id="header-logo" width="40" height="40" />
+          <h1 class="brand-title">ROSITA NAIL SALON</h1>
         </a>
-        <a href="admin.html" class="admin-dot" title="Administración" aria-label="Panel Admin">•</a>
+        <a href="admin.html" class="admin-dot" title="Administración" aria-label="Panel de Administración" rel="nofollow">•</a>
       </div>
     </header>
 
-    <!-- VIDEO INICIO (VINICIO en bucle + fundido blanco inferior reforzado) -->
-    <section id="top" class="video-hero-section">
-      <div class="video-stage-vinicio">
-        <video id="vinicio-video" autoplay loop muted playsinline preload="auto">
-          <source src="assets/VINICIO.mp4" type="video/mp4" />
-        </video>
-        <div class="fade-bottom"></div>
-      </div>
-    </section>
-
-    <!-- BOTÓN COMPACTO DE WHATSAPP + BOTONES EXTRA -->
-    <section class="cta-section">
-      <div class="container">
-        <a id="whatsapp-main-btn"
-           href="https://wa.me/50300000000?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20agendar%20una%20cita"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn-whatsapp-compact">
-          <span class="wa-dot"></span>
-          <span>AGENDAR POR WHATSAPP</span>
-        </a>
-        <div id="dynamic-extra-buttons" class="extra-buttons-wrap"></div>
-      </div>
-    </section>
-
-    <!-- GALERÍA DINÁMICA EN UNA SOLA COLUMNA (1 A 100+ FOTOS CON TÍTULO, DESCRIPCIÓN Y PRECIO OPCIONAL) -->
-    <section class="gallery-section">
-      <div class="container">
-        <div id="catalog-grid" class="catalog-grid">
-          <!-- Renderizado dinámico desde Google Apps Script / Backend -->
+    <main id="main-content">
+      <!-- VIDEO INICIO (VINICIO en bucle + fundido blanco inferior reforzado) -->
+      <section id="top" class="video-hero-section" aria-label="Animación de bienvenida Rosita Nail Salon">
+        <div class="video-stage-vinicio">
+          <video id="vinicio-video" autoplay loop muted playsinline preload="auto" poster="assets/LOGO_PNG.png">
+            <source src="assets/VINICIO.mp4" type="video/mp4" />
+          </video>
+          <div class="fade-bottom"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- VIDEO FINAL (fundido blanco superior reforzado + VFINAL en bucle) -->
-    <section class="video-footer-section">
-      <div class="video-stage-vfinal">
-        <div class="fade-top"></div>
-        <video id="vfinal-video" autoplay loop muted playsinline preload="auto">
-          <source src="assets/VFINAL.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </section>
+      <!-- BOTÓN COMPACTO DE WHATSAPP + BOTONES EXTRA -->
+      <section class="cta-section" aria-label="Contacto y reservación de citas">
+        <div class="container">
+          <a id="whatsapp-main-btn"
+             href="https://wa.me/50300000000?text=Hola%20Rosita%20Nail%20Salon%2C%20quisiera%20agendar%20una%20cita"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="btn-whatsapp-compact">
+            <span class="wa-dot"></span>
+            <span>AGENDAR POR WHATSAPP</span>
+          </a>
+          <div id="dynamic-extra-buttons" class="extra-buttons-wrap"></div>
+        </div>
+      </section>
+
+      <!-- GALERÍA DINÁMICA EN UNA SOLA COLUMNA -->
+      <section class="gallery-section" aria-label="Catálogo de diseños de uñas y servicios">
+        <div class="container">
+          <h2 class="sr-only">Catálogo de Diseños de Uñas, Manicura y Nail Art</h2>
+          <div id="catalog-grid" class="catalog-grid">
+            <!-- Renderizado dinámico desde Google Apps Script / Backend -->
+          </div>
+          <noscript>
+            <p>Bienvenido a Rosita Nail Salon. Especialistas en manicura, esmaltado semipermanente, soft gel, uñas acrílicas y diseño personalizado a mano alzada.</p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- VIDEO FINAL (fundido blanco superior reforzado + VFINAL en bucle) -->
+      <section class="video-footer-section" aria-label="Cierre animado Rosita Nail Salon">
+        <div class="video-stage-vfinal">
+          <div class="fade-top"></div>
+          <video id="vfinal-video" autoplay loop muted playsinline preload="auto" poster="assets/LOGO_PNG.png">
+            <source src="assets/VFINAL.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+    </main>
 
     <!-- FOOTER CON POLÍTICAS DE PRIVACIDAD -->
     <footer class="site-footer">
