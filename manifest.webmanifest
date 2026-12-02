@@ -2,16 +2,16 @@
   "name": "Rosita Nail Salon",
   "short_name": "Rosita Nails",
   "description": "Estudio especializado en manicura, esmaltado semipermanente, soft gel, uñas acrílicas y diseños personalizados.",
-  "start_url": "./",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#fce6ec",
   "lang": "es",
   "icons": [
     {
-      "src": "assets/LOGO_PNG.png",
+      "src": "assets/LOGO_2.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
