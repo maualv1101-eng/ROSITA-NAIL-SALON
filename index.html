@@ -120,6 +120,9 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
 
+  <!-- Bruma negra dinámica lateral en escritorio (deja solo el centro tipo vista móvil) -->
+  <div id="desktop-side-mist" class="desktop-side-mist" aria-hidden="true"></div>
+
   <!-- 1. PANTALLA DE CARGA (transición suave hacia el header + efecto de onda al colocarse) -->
   <div id="splash-screen" class="splash-screen" aria-hidden="true">
     <div class="splash-logo-wrap" id="splash-logo-wrap">
@@ -247,6 +250,45 @@
         </p>
 
         <p class="policy-footer-note">© 2027 Rosita Nail Salon · Desarrollado por Tec. Mauricio Alvarado (Dep. de Sistemas Informáticos).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COTIZACIÓN / AGENDAR DISEÑO POR WHATSAPP (CUENTA REGRESIVA 4 SEGUNDOS) -->
+  <div id="card-whatsapp-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+    <div class="modal-card card-booking-modal">
+      <div class="modal-header">
+        <h2 id="card-modal-title">Agendar este diseño</h2>
+        <button type="button" id="close-card-modal-btn" class="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="card-booking-preview">
+          <div class="card-booking-thumb">
+            <img id="card-modal-img" src="assets/LOGO_PNG.png" alt="Diseño seleccionado" referrerpolicy="no-referrer" />
+          </div>
+          <div class="card-booking-details">
+            <h3 id="card-modal-item-title">Diseño personalizado</h3>
+            <p id="card-modal-item-desc"></p>
+            <span id="card-modal-item-price" class="photo-price hidden"></span>
+          </div>
+        </div>
+
+        <div class="policy-meta card-countdown-box" aria-live="polite">
+          <p class="card-countdown-text">
+            Abriendo WhatsApp automáticamente en <strong id="card-countdown-seconds">4</strong> segundos con la imagen de referencia y detalles...
+          </p>
+          <div class="card-countdown-track">
+            <div id="card-countdown-bar" class="card-countdown-bar"></div>
+          </div>
+        </div>
+
+        <div class="card-booking-actions">
+          <button type="button" id="card-send-now-btn" class="btn-whatsapp-compact card-action-primary">
+            <span class="wa-dot"></span>
+            <span>ENVIAR AHORA POR WHATSAPP</span>
+          </button>
+          <button type="button" id="card-cancel-btn" class="btn-extra-link card-action-cancel">Cancelar</button>
+        </div>
       </div>
     </div>
   </div>
