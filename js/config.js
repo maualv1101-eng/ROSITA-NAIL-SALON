@@ -3,7 +3,7 @@
  */
 const ROSITA_CONFIG = {
   // Pega aquí la URL de tu implementación de Google Apps Script (termina en /exec)
-  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyargunFUarAjSmdLDqc4aLxfmm_VinN5-wQOsZF1nIS1hNF9hnXNDSGQb-T67fxtMalw/exec",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbw_SK4outbvCVtLItgwsVsgLmYJxK6GbMr-ZaPOp6RYetKgJ1Oaah_t0wW6gtvhHlurHA/exec",
 
   // Valores de respaldo mientras conectas el backend
   DEFAULT_WHATSAPP: "50373922070",
