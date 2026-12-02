@@ -117,6 +117,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const catalogGrid = document.getElementById("catalog-grid");
   const waMainBtn = document.getElementById("whatsapp-main-btn");
   const extraButtonsWrap = document.getElementById("dynamic-extra-buttons");
+  let currentCatalogItems = [];
+  let activeWhatsappPhone = (typeof ROSITA_CONFIG !== "undefined" && ROSITA_CONFIG.DEFAULT_WHATSAPP || "50373922070").replace(/\D/g, "");
 
   const extractDriveFileId = (url) => {
     if (!url) return "";
@@ -195,14 +197,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderCatalog = (items) => {
     if (!catalogGrid) return;
     if (!Array.isArray(items) || items.length === 0) {
+      currentCatalogItems = [];
       catalogGrid.innerHTML = "";
       return;
     }
 
+    currentCatalogItems = items;
     preloadCatalogImages(items);
 
     catalogGrid.innerHTML = items
-      .map((item) => {
+      .map((item, idx) => {
         const hasTitle = item.titulo && String(item.titulo).trim() !== "";
         const hasSubtitle = item.subtitulo && String(item.subtitulo).trim() !== "";
         const formattedPrice = formatPriceDisplay(item.precio);
@@ -232,7 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const fallback3 = escapeHtml(fallbacks[3] || "");
 
         return `
-          <article class="photo-card reveal-item">
+          <article class="photo-card reveal-item" data-card-index="${idx}" role="button" tabindex="0" aria-label="Agendar este diseño por WhatsApp">
             <div class="photo-thumb">
               <img
                 src="${primaryUrl}"
@@ -286,6 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderLinks = (config) => {
     if (!config) return;
     const phone = (config.whatsapp || ROSITA_CONFIG.DEFAULT_WHATSAPP).replace(/\D/g, "");
+    if (phone) activeWhatsappPhone = phone;
     const label = config.waLabel || ROSITA_CONFIG.DEFAULT_WA_LABEL;
     const msg = encodeURIComponent(config.waMsg || ROSITA_CONFIG.DEFAULT_WA_MSG);
 
@@ -408,6 +413,199 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === privacyModal) closePrivacyModal();
     });
   }
+
+  // 6. MODAL AL HACER CLIC EN UNA TARJETA (CUENTA REGRESIVA 4s -> WHATSAPP AUTOMÁTICO)
+  const cardModal = document.getElementById("card-whatsapp-modal");
+  const closeCardModalBtn = document.getElementById("close-card-modal-btn");
+  const cardCancelBtn = document.getElementById("card-cancel-btn");
+  const cardSendNowBtn = document.getElementById("card-send-now-btn");
+  const cardModalImg = document.getElementById("card-modal-img");
+  const cardModalItemTitle = document.getElementById("card-modal-item-title");
+  const cardModalItemDesc = document.getElementById("card-modal-item-desc");
+  const cardModalItemPrice = document.getElementById("card-modal-item-price");
+  const cardCountdownSeconds = document.getElementById("card-countdown-seconds");
+  const cardCountdownBar = document.getElementById("card-countdown-bar");
+
+  let cardCountdownInterval = null;
+  let pendingWhatsappUrl = "";
+
+  const clearCardCountdown = () => {
+    if (cardCountdownInterval) {
+      clearInterval(cardCountdownInterval);
+      cardCountdownInterval = null;
+    }
+  };
+
+  const closeCardBookingModal = () => {
+    clearCardCountdown();
+    pendingWhatsappUrl = "";
+    if (!cardModal) return;
+    cardModal.classList.add("hidden");
+    document.body.style.overflow = "";
+  };
+
+  const buildReferenceImageUrl = (rawUrl) => {
+    const clean = String(rawUrl || "").trim();
+    if (!clean) return "";
+    const id = extractDriveFileId(clean);
+    if (id) {
+      return `https://lh3.googleusercontent.com/d/${id}=w1200`;
+    }
+    try {
+      return new URL(clean, window.location.href).href;
+    } catch (e) {
+      return clean;
+    }
+  };
+
+  const buildCardWhatsappUrl = (item) => {
+    const phone = (activeWhatsappPhone || ROSITA_CONFIG.DEFAULT_WHATSAPP || "50373922070").replace(/\D/g, "");
+    const title = item && item.titulo ? String(item.titulo).trim() : "";
+    const desc = item && item.subtitulo ? String(item.subtitulo).trim() : "";
+    const price = item ? formatPriceDisplay(item.precio) : "";
+    const refImageUrl = item ? buildReferenceImageUrl(item.imagenUrl) : "";
+
+    const lines = [
+      "¡Hola Rosita Nail Salon! ✨ Me interesa agendar una cita con este diseño de referencia:"
+    ];
+    if (title) lines.push(`• *Diseño:* ${title}`);
+    if (desc) lines.push(`• *Descripción:* ${desc}`);
+    if (price) lines.push(`• *Precio:* ${price}`);
+    if (refImageUrl) lines.push(`• *Imagen de referencia:* ${refImageUrl}`);
+
+    const encodedMsg = encodeURIComponent(lines.join("\n"));
+    return `https://wa.me/${phone}?text=${encodedMsg}`;
+  };
+
+  const redirectToCardWhatsapp = () => {
+    const targetUrl = pendingWhatsappUrl;
+    closeCardBookingModal();
+    if (!targetUrl) return;
+    const opened = window.open(targetUrl, "_blank", "noopener,noreferrer");
+    if (!opened || opened.closed || typeof opened.closed === "undefined") {
+      window.location.href = targetUrl;
+    }
+  };
+
+  const openCardBookingModal = (item) => {
+    if (!cardModal || !item) return;
+    clearCardCountdown();
+
+    const title = item.titulo && String(item.titulo).trim() !== ""
+      ? String(item.titulo).trim()
+      : "Diseño personalizado";
+    const desc = item.subtitulo && String(item.subtitulo).trim() !== ""
+      ? String(item.subtitulo).trim()
+      : "";
+    const price = formatPriceDisplay(item.precio);
+
+    if (cardModalItemTitle) cardModalItemTitle.textContent = title;
+    if (cardModalItemDesc) {
+      cardModalItemDesc.textContent = desc;
+      cardModalItemDesc.style.display = desc ? "block" : "none";
+    }
+    if (cardModalItemPrice) {
+      if (price) {
+        cardModalItemPrice.textContent = price;
+        cardModalItemPrice.classList.remove("hidden");
+      } else {
+        cardModalItemPrice.textContent = "";
+        cardModalItemPrice.classList.add("hidden");
+      }
+    }
+
+    if (cardModalImg) {
+      const fallbacks = buildImageFallbacks(item.imagenUrl);
+      cardModalImg.dataset.fb1 = fallbacks[1] || "";
+      cardModalImg.dataset.fb2 = fallbacks[2] || "";
+      cardModalImg.dataset.attempt = "0";
+      cardModalImg.src = fallbacks[0] || "assets/LOGO_PNG.png";
+    }
+
+    pendingWhatsappUrl = buildCardWhatsappUrl(item);
+
+    let remaining = 4;
+    if (cardCountdownSeconds) cardCountdownSeconds.textContent = String(remaining);
+    if (cardCountdownBar) {
+      cardCountdownBar.style.transition = "none";
+      cardCountdownBar.style.width = "100%";
+      void cardCountdownBar.offsetWidth;
+      cardCountdownBar.style.transition = "width 1s linear";
+    }
+
+    cardModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+
+    cardCountdownInterval = setInterval(() => {
+      remaining -= 1;
+      if (cardCountdownSeconds) {
+        cardCountdownSeconds.textContent = String(Math.max(0, remaining));
+      }
+      if (cardCountdownBar) {
+        const pct = Math.max(0, (remaining / 4) * 100);
+        cardCountdownBar.style.width = `${pct}%`;
+      }
+      if (remaining <= 0) {
+        redirectToCardWhatsapp();
+      }
+    }, 1000);
+  };
+
+  if (cardModalImg) {
+    cardModalImg.addEventListener("error", () => {
+      const attempt = Number(cardModalImg.dataset.attempt || "0");
+      if (attempt === 0 && cardModalImg.dataset.fb1) {
+        cardModalImg.dataset.attempt = "1";
+        cardModalImg.src = cardModalImg.dataset.fb1;
+      } else if (attempt <= 1 && cardModalImg.dataset.fb2) {
+        cardModalImg.dataset.attempt = "2";
+        cardModalImg.src = cardModalImg.dataset.fb2;
+      } else {
+        cardModalImg.src = "assets/LOGO_PNG.png";
+      }
+    });
+  }
+
+  if (catalogGrid) {
+    catalogGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".photo-card[data-card-index]");
+      if (!card) return;
+      const idx = Number(card.getAttribute("data-card-index"));
+      const item = currentCatalogItems[idx];
+      if (item) openCardBookingModal(item);
+    });
+
+    catalogGrid.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const card = e.target.closest(".photo-card[data-card-index]");
+      if (!card) return;
+      e.preventDefault();
+      const idx = Number(card.getAttribute("data-card-index"));
+      const item = currentCatalogItems[idx];
+      if (item) openCardBookingModal(item);
+    });
+  }
+
+  if (closeCardModalBtn) {
+    closeCardModalBtn.addEventListener("click", closeCardBookingModal);
+  }
+  if (cardCancelBtn) {
+    cardCancelBtn.addEventListener("click", closeCardBookingModal);
+  }
+  if (cardSendNowBtn) {
+    cardSendNowBtn.addEventListener("click", redirectToCardWhatsapp);
+  }
+  if (cardModal) {
+    cardModal.addEventListener("click", (e) => {
+      if (e.target === cardModal) closeCardBookingModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (cardModal && !cardModal.classList.contains("hidden")) closeCardBookingModal();
+      if (privacyModal && !privacyModal.classList.contains("hidden")) closePrivacyModal();
+    }
+  });
 });
 
 function initFloatingParticles() {
