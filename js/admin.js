@@ -79,7 +79,8 @@ document.addEventListener("DOMContentLoaded", () => {
     listEl.innerHTML = items
       .map((item) => {
         const title = item.titulo ? escapeHtml(item.titulo) : "<em>Sin título</em>";
-        const price = item.precio ? ` · <strong>${escapeHtml(item.precio)}</strong>` : "";
+        const formattedPrice = formatPriceDisplay(item.precio);
+        const price = formattedPrice ? ` · <strong>${escapeHtml(formattedPrice)}</strong>` : "";
         const desc = item.subtitulo ? `<br><small style="color:#66585d;">${escapeHtml(item.subtitulo)}</small>` : "";
         const thumbUrl = escapeHtml(resolveAdminThumbUrl(item.imagenUrl));
         const rawFallback = escapeHtml(item.imagenUrl || "assets/LOGO_PNG.png");
@@ -230,7 +231,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const compressedDataUrl = await compressImageToDataUrl(file, 1200, 0.86);
         const titulo = document.getElementById("item-title").value.trim();
         const subtitulo = document.getElementById("item-subtitle").value.trim();
-        const precio = document.getElementById("item-price").value.trim();
+        const rawPrecio = document.getElementById("item-price").value.trim();
+        const precio = formatPriceForSheets(rawPrecio);
 
         const data = await callBackendPost({
           action: "addItem",
@@ -455,4 +457,32 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function formatPriceDisplay(rawPrice) {
+  if (rawPrice === null || rawPrice === undefined) return "";
+  let clean = String(rawPrice).replace(/^'+/, "").trim();
+  if (!clean) return "";
+
+  // Detectar si es un valor numérico con o sin símbolo $, punto o coma decimal
+  const numericCandidate = clean.replace(/^\$\s*/, "").replace(/,/g, ".");
+  if (/^\d+(?:\.\d+)?$/.test(numericCandidate)) {
+    const num = parseFloat(numericCandidate);
+    if (!Number.isNaN(num)) {
+      return "$" + num.toFixed(2);
+    }
+  }
+
+  // Si contiene texto adicional pero incluye un número sin $, anteponer $
+  if (!clean.includes("$") && /^\d/.test(clean)) {
+    return "$" + clean;
+  }
+  return clean;
+}
+
+function formatPriceForSheets(rawPrice) {
+  const formatted = formatPriceDisplay(rawPrice);
+  if (!formatted) return "";
+  // El apóstrofe inicial fuerza a Google Sheets a guardar el texto exacto ($ y decimales)
+  return "'" + formatted;
 }
