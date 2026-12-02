@@ -1,0 +1,20 @@
+# robots.txt - Rosita Nail Salon
+# Optimizado para Googlebot, Googlebot-Image, Googlebot-Video y motores de búsqueda
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin.html
+
+User-agent: Googlebot-Image
+Allow: /assets/
+Disallow: /admin.html
+
+User-agent: Googlebot-Video
+Allow: /assets/
+Disallow: /admin.html
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://maualv1101-eng.github.io/ROSITA-NAIL-SALON/sitemap.xml
