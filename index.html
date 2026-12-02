@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Rosita Nail Salon</title>
-  <!-- Precarga inmediata del logo para que aparezca al instante en la pantalla de carga -->
+  <!-- Precarga inmediata del logo para la pantalla de carga -->
   <link rel="preload" as="image" href="assets/LOGO_PNG.png" />
   <!-- Tipografías estilo Matcha World / Popeye Magazine -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
 </head>
 <body>
 
-  <!-- Textura editorial tipo papel / revista japonesa + partículas flotantes -->
+  <!-- Textura de papel táctil y partículas flotantes -->
   <div class="paper-grain" aria-hidden="true"></div>
   <canvas id="particles-canvas" class="particles-canvas" aria-hidden="true"></canvas>
 
@@ -28,7 +28,7 @@
   <!-- 2. PANTALLA PRINCIPAL -->
   <div id="main-app" class="main-app">
 
-    <!-- HEADER EDITORIAL -->
+    <!-- HEADER LIMPIO (SIN CARRUSEL) -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a href="#top" class="header-brand" id="header-logo-target">
@@ -37,16 +37,9 @@
         </a>
         <a href="admin.html" class="admin-dot" title="Administración" aria-label="Panel Admin">•</a>
       </div>
-      <!-- Cinta editorial inspirada en popeyemagazine.jp -->
-      <div class="editorial-ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>✦ NAIL ART STUDIO ✦ MANICURA &amp; DISEÑO PERSONALIZADO ✦ SOFT GEL &amp; ACRÍLICO ✦ ROSITA NAIL SALON ✦</span>
-          <span>✦ NAIL ART STUDIO ✦ MANICURA &amp; DISEÑO PERSONALIZADO ✦ SOFT GEL &amp; ACRÍLICO ✦ ROSITA NAIL SALON ✦</span>
-        </div>
-      </div>
     </header>
 
-    <!-- VIDEO INICIO (VINICIO recortado sin franjas negras + fundido inferior suave) -->
+    <!-- VIDEO INICIO (VINICIO en bucle + fundido blanco inferior reforzado) -->
     <section id="top" class="video-hero-section">
       <div class="video-stage-vinicio">
         <video id="vinicio-video" autoplay loop muted playsinline preload="auto">
@@ -71,16 +64,16 @@
       </div>
     </section>
 
-    <!-- GALERÍA DE FOTOS CON DESCRIPCIÓN (TÍTULO, SUBTÍTULO Y PRECIO OPCIONAL) -->
+    <!-- GALERÍA DINÁMICA EN UNA SOLA COLUMNA (1 A 100+ FOTOS CON TÍTULO, DESCRIPCIÓN Y PRECIO OPCIONAL) -->
     <section class="gallery-section">
       <div class="container">
         <div id="catalog-grid" class="catalog-grid">
-          <!-- Renderizado dinámico -->
+          <!-- Renderizado dinámico desde Google Apps Script / Backend -->
         </div>
       </div>
     </section>
 
-    <!-- VIDEO FINAL (fundido superior suave + VFINAL en bucle ajustado al ancho móvil) -->
+    <!-- VIDEO FINAL (fundido blanco superior reforzado + VFINAL en bucle) -->
     <section class="video-footer-section">
       <div class="video-stage-vfinal">
         <div class="fade-top"></div>
