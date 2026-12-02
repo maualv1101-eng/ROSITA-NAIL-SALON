@@ -6,9 +6,37 @@ document.addEventListener("DOMContentLoaded", () => {
   const logoutBtn = document.getElementById("logout-btn");
 
   const STORAGE_KEY = "rosita_admin_pass";
+  const CACHE_STORAGE_KEY = "rosita_catalog_cache_v1";
   let sessionPassword = sessionStorage.getItem(STORAGE_KEY) || "";
+  let currentItems = [];
+  let currentConfig = {};
 
-  const getScriptUrl = () => (ROSITA_CONFIG.APPS_SCRIPT_URL || "").trim();
+  const getScriptUrl = () => (typeof ROSITA_CONFIG !== "undefined" && ROSITA_CONFIG.APPS_SCRIPT_URL || "").trim();
+
+  // Sincroniza caché local del sitio público para que al volver a index.html se refleje al instante
+  const syncPublicCache = (items, config) => {
+    try {
+      if (Array.isArray(items)) currentItems = items;
+      if (config && typeof config === "object") currentConfig = config;
+      localStorage.setItem(
+        CACHE_STORAGE_KEY,
+        JSON.stringify({
+          items: currentItems,
+          config: currentConfig,
+          savedAt: Date.now()
+        })
+      );
+    } catch (e) {}
+  };
+
+  const resolveAdminThumbUrl = (rawUrl) => {
+    const clean = String(rawUrl || "").trim();
+    if (!clean) return "assets/LOGO_PNG.png";
+    const m1 = clean.match(/\/d\/([a-zA-Z0-9_-]{15,})/);
+    const m2 = clean.match(/[?&]id=([a-zA-Z0-9_-]{15,})/);
+    const id = (m1 && m1[1]) || (m2 && m2[1]) || "";
+    return id ? `https://lh3.googleusercontent.com/d/${id}=w400` : clean;
+  };
 
   const callBackendPost = async (payload) => {
     const url = getScriptUrl();
@@ -53,9 +81,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const title = item.titulo ? escapeHtml(item.titulo) : "<em>Sin título</em>";
         const price = item.precio ? ` · <strong>${escapeHtml(item.precio)}</strong>` : "";
         const desc = item.subtitulo ? `<br><small style="color:#66585d;">${escapeHtml(item.subtitulo)}</small>` : "";
+        const thumbUrl = escapeHtml(resolveAdminThumbUrl(item.imagenUrl));
+        const rawFallback = escapeHtml(item.imagenUrl || "assets/LOGO_PNG.png");
         return `
           <div class="admin-item-row">
-            <img src="${item.imagenUrl}" alt="Miniatura" />
+            <img src="${thumbUrl}" onerror="this.onerror=null;this.src='${rawFallback}'" referrerpolicy="no-referrer" alt="Miniatura" />
             <div class="admin-item-meta">
               <div>${title}${price}</div>
               ${desc}
@@ -104,8 +134,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const openDashboard = (data) => {
     loginSection.classList.add("hidden");
     dashboardSection.classList.remove("hidden");
-    renderAdminItems(data.items || []);
-    renderAdminConfig(data.config || {});
+    const items = data.items || [];
+    const config = data.config || {};
+    syncPublicCache(items, config);
+    renderAdminItems(items);
+    renderAdminConfig(config);
   };
 
   // 1. INICIO DE SESIÓN
@@ -210,7 +243,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (data.ok) {
-          renderAdminItems(data.items || []);
+          const items = data.items || [];
+          syncPublicCache(items, null);
+          renderAdminItems(items);
           addItemForm.reset();
           previewBox.style.display = "none";
           setStatus(addItemStatus, "¡Tarjeta publicada correctamente!");
@@ -235,11 +270,17 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const data = await callBackendPost({ action: "deleteItem", id });
         if (data.ok) {
-          renderAdminItems(data.items || []);
+          const items = data.items || [];
+          syncPublicCache(items, null);
+          renderAdminItems(items);
         } else {
+          delItemBtn.disabled = false;
+          delItemBtn.textContent = "Quitar";
           alert(data.error || "No se pudo eliminar.");
         }
       } catch (err) {
+        delItemBtn.disabled = false;
+        delItemBtn.textContent = "Quitar";
         alert(err.message || "Error al eliminar.");
       }
       return;
@@ -253,11 +294,17 @@ document.addEventListener("DOMContentLoaded", () => {
       try {
         const data = await callBackendPost({ action: "deleteButton", id });
         if (data.ok) {
-          renderAdminConfig(data.config || {});
+          const config = data.config || {};
+          syncPublicCache(null, config);
+          renderAdminConfig(config);
         } else {
+          delExtraBtn.disabled = false;
+          delExtraBtn.textContent = "Quitar";
           alert(data.error || "No se pudo quitar el botón.");
         }
       } catch (err) {
+        delExtraBtn.disabled = false;
+        delExtraBtn.textContent = "Quitar";
         alert(err.message || "Error al quitar botón.");
       }
     }
@@ -282,7 +329,9 @@ document.addEventListener("DOMContentLoaded", () => {
           waMsg: document.getElementById("wa-msg").value.trim()
         });
         if (data.ok) {
-          renderAdminConfig(data.config || {});
+          const config = data.config || {};
+          syncPublicCache(null, config);
+          renderAdminConfig(config);
           setStatus(waStatus, "¡Botón de WhatsApp actualizado!");
         } else {
           setStatus(waStatus, data.error || "Error al guardar.", true);
@@ -313,7 +362,9 @@ document.addEventListener("DOMContentLoaded", () => {
           url: document.getElementById("extra-btn-url").value.trim()
         });
         if (data.ok) {
-          renderAdminConfig(data.config || {});
+          const config = data.config || {};
+          syncPublicCache(null, config);
+          renderAdminConfig(config);
           addBtnForm.reset();
           setStatus(extraBtnStatus, "¡Botón agregado!");
         } else {
